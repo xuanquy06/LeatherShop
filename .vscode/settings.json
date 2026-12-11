@@ -1,3 +1,11 @@
 {
-    "liveServer.settings.multiRootWorkspaceName": "LeatherShop"
+    "liveServer.settings.multiRootWorkspaceName": "LeatherShop",
+    "java.project.sourcePaths": [
+        "src/main/java"
+    ],
+    "java.project.outputPath": "build/classes",
+    "java.project.referencedLibraries": [
+        "src/main/webapp/WEB-INF/lib/**/*.jar",
+        "C:/Users/Nguyen Dang Khoa/Downloads/apache-tomcat-10.1.62-windows-x64/apache-tomcat-10.1.62/lib/*.jar"
+    ]
 }

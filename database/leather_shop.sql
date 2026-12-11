@@ -88,7 +88,7 @@ CREATE TABLE order_items (
 --   Admin:    admin@leathershop.vn / 123456
 --   Customer: khach@gmail.com      / 123456
 INSERT INTO users (full_name, email, password, phone, address, role) VALUES
-('Quản trị viên Atelier Da', 'admin@leathershop.vn', '8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92', '0901234567', '128 Nguyễn Trãi, Thanh Xuân, Hà Nội', 'ADMIN'),
+('Quản trị viên Leather Shop', 'admin@leathershop.vn', '8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92', '0901234567', '128 Nguyễn Trãi, Thanh Xuân, Hà Nội', 'ADMIN'),
 ('Nguyễn Minh Khang', 'khach@gmail.com', '8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92', '0987654321', '45 Lê Lợi, Hải Châu, Đà Nẵng', 'CUSTOMER');
 
 INSERT INTO categories (name, description) VALUES
