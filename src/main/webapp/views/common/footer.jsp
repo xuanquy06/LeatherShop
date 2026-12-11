@@ -7,17 +7,18 @@
 </main>
 
 <footer class="site-footer">
+    <div class="festive-trim" aria-hidden="true"></div>
     <div class="footer-top-strip">
         <div class="container footer-top-inner">
             <div class="footer-brand-block">
                 <a href="<%= ctx %>/home" class="footer-wordmark">LEATHER SHOP</a>
                 <span class="footer-brand-divider" aria-hidden="true"></span>
-                <span class="footer-tagline">Chế tác đồ da bò thật nguyên tấm</span>
+                <span class="footer-tagline">Quà tặng đồ da bò thật mùa Giáng sinh</span>
             </div>
             <div class="footer-badges">
+                <span class="footer-pill festive">&#10022; Holiday Edition</span>
                 <span class="footer-pill">100% Da Thật</span>
                 <span class="footer-pill">Kiểm Tra Hàng COD</span>
-                <span class="footer-pill">Đổi Size 7 Ngày</span>
             </div>
         </div>
     </div>
@@ -30,8 +31,8 @@
                 <p class="footer-desc">
                     Chuyên chế tác và phân phối đồ da bò thật tuyển chọn dành cho phái mạnh: giày tây Goodyear, cặp công sở Full-Grain, ví khâu tay Veg-Tan và thắt lưng da nguyên miếng.
                 </p>
-                <div class="footer-meta-line"><strong>Cửa hàng:</strong> 128 Nguyễn Trãi, Thanh Xuân, Hà Nội</div>
-                <div class="footer-meta-line"><strong>Mở cửa:</strong> 08:30 – 21:30 hằng ngày</div>
+                <div class="footer-meta-line"><strong>Cửa hàng:</strong> Đại học Bách Khoa Đà Nẵng</div>
+                <div class="footer-meta-line"><strong>Mở cửa:</strong> 07:00 – 21:00 hằng ngày</div>
             </div>
 
             <div>

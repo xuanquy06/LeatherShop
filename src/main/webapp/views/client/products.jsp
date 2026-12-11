@@ -49,11 +49,10 @@
     <% } %>
 </nav>
 
-<div class="section-header" style="margin-bottom: 24px;">
-    <div>
-        <span class="section-eyebrow">Danh Mục Đồ Da Thủ Công</span>
-        <h1 class="page-title"><%= HtmlUtil.escape(activeCatName) %></h1>
-    </div>
+<div class="xmas-page-banner">
+    <span class="section-eyebrow">&#10022; Bộ Sưu Tập Đồ Da Mùa Giáng Sinh</span>
+    <h1><%= HtmlUtil.escape(activeCatName) %></h1>
+    <p>Chế tác từ da bò nguyên tấm tuyển chọn — món quà ấm áp, sang trọng và bền bỉ cho mùa lễ hội cuối năm.</p>
 </div>
 
 <div class="catalog-layout">

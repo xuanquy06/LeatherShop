@@ -1232,14 +1232,49 @@ textarea:focus-visible {
     position: relative;
     background-color: var(--xmas-pine-deep);
     background-image:
-        linear-gradient(90deg, rgba(10, 33, 23, 0.88) 0%, rgba(17, 51, 37, 0.82) 55%, rgba(110, 20, 27, 0.82) 100%),
+        radial-gradient(circle at center, rgba(10, 33, 23, 0.45) 0%, rgba(10, 33, 23, 0.72) 100%),
         url("../images/xmas-bg-banner.jpg");
     background-size: cover;
     background-position: center;
     color: var(--bg-white);
-    padding: 54px 0;
+    padding: 58px 0;
     border-top: 3px solid var(--xmas-tan);
     border-bottom: 3px solid var(--xmas-tan);
+}
+
+.xmas-page-banner {
+    position: relative;
+    background-color: var(--xmas-pine-deep);
+    background-image:
+        linear-gradient(90deg, rgba(10, 33, 23, 0.76) 0%, rgba(17, 51, 37, 0.55) 55%, rgba(110, 20, 27, 0.62) 100%),
+        url("../images/xmas-bg-banner.jpg");
+    background-size: cover;
+    background-position: center;
+    color: var(--bg-white);
+    padding: 32px 34px;
+    margin-bottom: 28px;
+    border: 1px solid rgba(200, 141, 85, 0.45);
+    border-left: 4px solid var(--xmas-red);
+    box-shadow: var(--shadow);
+}
+
+.xmas-page-banner .section-eyebrow {
+    color: #FDE68A;
+    margin-bottom: 6px;
+}
+
+.xmas-page-banner h1 {
+    color: var(--bg-white);
+    font-size: 1.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-bottom: 6px;
+}
+
+.xmas-page-banner p {
+    color: rgba(255, 250, 242, 0.88);
+    font-size: 0.88rem;
+    max-width: 580px;
 }
 
 .pillars-grid {

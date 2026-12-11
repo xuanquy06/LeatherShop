@@ -40,9 +40,9 @@
 
 <div class="top-ribbon">
     <div class="container top-ribbon-inner">
-        <span><strong>MIỄN PHÍ GIAO HÀNG</strong> TOÀN QUỐC CHO ĐƠN TỪ 1.000.000 Đ &nbsp;&middot;&nbsp; BẢO HÀNH DA 24 THÁNG</span>
+        <span>&#10022; <strong>MÙA LỄ HỘI GIÁNG SINH</strong> &middot; MIỄN PHÍ GIAO HÀNG &amp; HỘP QUÀ ĐỒ DA CHO ĐƠN TỪ 1.000.000 Đ</span>
         <div class="top-ribbon-links">
-            <a href="<%= ctx %>/products">Bộ sưu tập mới</a>
+            <a href="<%= ctx %>/products">Quà tặng Giáng sinh</a>
             <a href="<%= ctx %>/orders">Theo dõi đơn hàng</a>
             <% if (currentUser != null && currentUser.isAdmin()) { %>
                 <a href="<%= ctx %>/admin">Quản trị viên</a>
@@ -55,6 +55,7 @@
     <div class="container header-main">
         <a href="<%= ctx %>/home" class="brand" aria-label="Leather Shop Trang chủ">
             <span class="brand-title">LEATHER SHOP</span>
+            <span class="brand-xmas-dot" aria-hidden="true"></span>
         </a>
 
         <nav class="header-nav-center" aria-label="Điều hướng chính">
@@ -142,6 +143,7 @@
             <% } %>
         </div>
     </div>
+    <div class="festive-trim" aria-hidden="true"></div>
 </header>
 
 <main id="mainContent" class="<%= fullWidthPage ? "main-full" : "" %>">

@@ -4,7 +4,7 @@
 <%@ page import="model.bean.Product" %>
 <%@ page import="util.HtmlUtil" %>
 <%
-    request.setAttribute("PAGE_TITLE", "LEATHER SHOP | Đồ Da Thật Thủ Công");
+    request.setAttribute("PAGE_TITLE", "LEATHER SHOP | Bộ Sưu Tập Đồ Da Mùa Giáng Sinh");
     request.setAttribute("FULL_WIDTH_PAGE", Boolean.TRUE);
     String ctx = request.getContextPath();
     @SuppressWarnings("unchecked")
@@ -14,15 +14,15 @@
 %>
 <jsp:include page="/views/common/header.jsp" />
 
-<!-- Quick Sub-Navigation Strip -->
+<!-- Festive Quick Sub-Navigation Strip -->
 <div class="subnav-strip">
     <div class="container subnav-inner">
         <div class="subnav-tagline">
             <span class="subnav-dot" aria-hidden="true"></span>
-            <span>CHẾ TÁC ĐỒ DA BÒ THẬT NGUYÊN TẤM</span>
+            <span>MÙA GIÁNG SINH ẤM ÁP &middot; QUÀ TẶNG ĐỒ DA BÒ THẬT NGUYÊN TẤM</span>
         </div>
         <div class="subnav-pills">
-            <a href="<%= ctx %>/products?sort=newest">Hàng mới về</a>
+            <a href="<%= ctx %>/products?sort=newest">Quà tặng mùa lễ</a>
             <a href="<%= ctx %>/products?category=1">Giày tây nam</a>
             <a href="<%= ctx %>/products?category=2">Cặp &amp; Túi công sở</a>
             <a href="<%= ctx %>/products?category=3">Ví da thủ công</a>
@@ -31,19 +31,21 @@
     </div>
 </div>
 
-<!-- Full-Bleed Hero Campaign Slider -->
-<section class="hero-carousel" aria-label="Bộ sưu tập nổi bật" tabindex="0">
+<!-- Full-Bleed Christmas Hero Campaign Slider + Gentle Snowfall -->
+<section class="hero-carousel" aria-label="Chiến dịch Giáng sinh nổi bật" tabindex="0">
+    <canvas id="heroSnowCanvas" class="snow-canvas" aria-hidden="true"></canvas>
+
     <div class="hero-slides">
         <div class="hero-slide active">
-            <img src="<%= ctx %>/assets/images/hero-campaign-1.jpg" alt="Bộ sưu tập Thu Đông Leather Shop" class="hero-slide-bg" fetchpriority="high">
+            <img src="<%= ctx %>/assets/images/xmas-hero-1.jpg" alt="Bộ sưu tập Giáng sinh Leather Shop" class="hero-slide-bg" fetchpriority="high">
             <div class="hero-slide-scrim" aria-hidden="true"></div>
             <div class="container">
                 <div class="hero-slide-content">
-                    <span class="hero-kicker">Bộ Sưu Tập Thu Đông 2026</span>
-                    <h1>TINH HOA ĐỒ DA THỦ CÔNG</h1>
-                    <p>Tuyệt tác da bò nguyên tấm Full-Grain: giày tây Oxford, Loafer khâu đế chuẩn phom và cặp da công sở lịch lãm dành cho quý ông hiện đại.</p>
+                    <span class="hero-kicker">Bộ Sưu Tập Giáng Sinh &amp; Năm Mới</span>
+                    <h1>MÙA LỄ HỘI ĐỒ DA THỦ CÔNG</h1>
+                    <p>Trao gửi dấu ấn ấm áp mùa Giáng sinh với giày tây Oxford, Loafer khâu đế chuẩn phom và cặp da công sở Full-Grain chế tác từ da bò thật tuyển chọn.</p>
                     <div class="hero-actions">
-                        <a href="<%= ctx %>/products" class="btn btn-white btn-lg">Khám phá bộ sưu tập</a>
+                        <a href="<%= ctx %>/products" class="btn btn-white btn-lg">Khám phá quà tặng</a>
                         <a href="<%= ctx %>/products?category=1" class="btn btn-ghost-light btn-lg">Xem giày da nam</a>
                     </div>
                 </div>
@@ -51,16 +53,16 @@
         </div>
 
         <div class="hero-slide">
-            <img src="<%= ctx %>/assets/images/hero-campaign-2.jpg" alt="Cặp công sở và phụ kiện da thật" class="hero-slide-bg" loading="lazy" decoding="async">
+            <img src="<%= ctx %>/assets/images/xmas-hero-2.jpg" alt="Hộp quà ví da và thắt lưng Giáng sinh" class="hero-slide-bg" loading="lazy" decoding="async">
             <div class="hero-slide-scrim" aria-hidden="true"></div>
             <div class="container">
                 <div class="hero-slide-content">
-                    <span class="hero-kicker">Phụ Kiện Công Sở &amp; Thường Nhật</span>
-                    <h2>CẶP DA &amp; PHỤ KIỆN KHÂU TAY</h2>
-                    <p>Hoàn thiện phong thái chỉn chu với cặp laptop Full-Grain, ví Veg-Tan khâu chỉ sáp thủ công và thắt lưng da bò nguyên miếng khóa hợp kim cao cấp.</p>
+                    <span class="hero-kicker">Holiday Gift Edition</span>
+                    <h2>HỘP QUÀ PHỤ KIỆN DA SANG TRỌNG</h2>
+                    <p>Ví da Veg-Tan khâu chỉ sáp thủ công và thắt lưng da bò nguyên miếng khóa đồng — món quà tinh tế đồng hành bền bỉ cùng năm mới.</p>
                     <div class="hero-actions">
-                        <a href="<%= ctx %>/products?category=2" class="btn btn-white btn-lg">Xem túi &amp; cặp da</a>
-                        <a href="<%= ctx %>/products?category=3" class="btn btn-ghost-light btn-lg">Ví &amp; Thắt lưng</a>
+                        <a href="<%= ctx %>/products?category=3" class="btn btn-white btn-lg">Chọn ví da tặng quà</a>
+                        <a href="<%= ctx %>/products?category=4" class="btn btn-ghost-light btn-lg">Xem thắt lưng da</a>
                     </div>
                 </div>
             </div>
@@ -89,7 +91,7 @@
     <div class="container">
         <div class="section-header">
             <div>
-                <span class="section-eyebrow">Phân Loại Sản Phẩm</span>
+                <span class="section-eyebrow">&#10022; Gợi Ý Quà Tặng Mùa Lễ</span>
                 <h2>Danh Mục Đồ Da</h2>
             </div>
             <a href="<%= ctx %>/products" class="section-link">Xem tất cả sản phẩm &rarr;</a>
@@ -109,7 +111,7 @@
                     <div class="cat-tile-body">
                         <h3><%= HtmlUtil.escape(c.getName()) %></h3>
                         <p><%= HtmlUtil.escape(c.getDescription()) %></p>
-                        <span class="cat-tile-cta">Khám phá &rarr;</span>
+                        <span class="cat-tile-cta">Khám phá ngay &rarr;</span>
                     </div>
                 </a>
             <%     }
@@ -123,7 +125,7 @@
     <div class="container">
         <div class="section-header">
             <div>
-                <span class="section-eyebrow">Tuyển Chọn Hàng Đầu</span>
+                <span class="section-eyebrow">&#10022; Tuyển Chọn Mùa Giáng Sinh</span>
                 <h2>Sản Phẩm Nổi Bật</h2>
             </div>
             <a href="<%= ctx %>/products" class="section-link">Lọc theo chất liệu &amp; giá &rarr;</a>
@@ -155,7 +157,7 @@
         </div>
 
         <div style="text-align: center; margin-top: 40px;">
-            <a href="<%= ctx %>/products" class="btn btn-outline btn-lg">Xem toàn bộ bộ sưu tập</a>
+            <a href="<%= ctx %>/products" class="btn btn-pine btn-lg">Xem toàn bộ bộ sưu tập</a>
         </div>
     </div>
 </section>
@@ -164,7 +166,7 @@
 <section class="section-block">
     <div class="container">
         <div class="section-header centered">
-            <span class="section-eyebrow">Gợi Ý Phong Cách</span>
+            <span class="section-eyebrow">&#10022; Phong Cách Mùa Đông</span>
             <h2>Dấu Ấn Quý Ông Lịch Lãm</h2>
         </div>
 
@@ -172,9 +174,9 @@
             <a href="<%= ctx %>/products?category=1" class="lookbook-card">
                 <img src="<%= ctx %>/assets/images/chelsea-boot.jpg" alt="Bộ sưu tập giày da nam Leather Shop" loading="lazy" decoding="async">
                 <div class="lookbook-overlay">
-                    <span class="lookbook-eyebrow">Giày Da Thủ Công</span>
+                    <span class="lookbook-eyebrow">Giày Da Mùa Lễ Hội</span>
                     <h3>Giày Tây &amp; Boots Da Thật</h3>
-                    <p>Loafer cổ điển, Oxford Cap-Toe và Chelsea Boot da lộn — chuẩn phom lịch lãm cho công sở lẫn dạo phố.</p>
+                    <p>Loafer cổ điển, Oxford Cap-Toe và Chelsea Boot da lộn — ấm áp, chuẩn phom cho những buổi tiệc cuối năm.</p>
                     <span class="btn btn-white btn-sm">Khám phá giày nam</span>
                 </div>
             </a>
@@ -182,7 +184,7 @@
             <a href="<%= ctx %>/products?category=2" class="lookbook-card">
                 <img src="<%= ctx %>/assets/images/crossbody.jpg" alt="Túi xách và phụ kiện da bò thật" loading="lazy" decoding="async">
                 <div class="lookbook-overlay">
-                    <span class="lookbook-eyebrow">Túi &amp; Phụ Kiện Da</span>
+                    <span class="lookbook-eyebrow">Quà Tặng Tinh Tế</span>
                     <h3>Túi Xách, Ví &amp; Thắt Lưng</h3>
                     <p>Cặp laptop Full-Grain, túi đeo chéo da sáp Crazy Horse và phụ kiện khâu tay bền bỉ theo năm tháng.</p>
                     <span class="btn btn-white btn-sm">Khám phá phụ kiện</span>
@@ -192,7 +194,7 @@
     </div>
 </section>
 
-<!-- Brand Promise Strip -->
+<!-- Christmas Pine & Golden Bokeh Background Promise Strip -->
 <section class="navy-statement">
     <div class="container">
         <div class="pillars-grid">
@@ -221,7 +223,7 @@
                     </svg>
                 </div>
                 <h3>Đổi Size Trong 7 Ngày</h3>
-                <p>Hỗ trợ đổi kích cỡ và màu sắc linh hoạt trong vòng 7 ngày kể từ khi nhận hàng trên toàn quốc.</p>
+                <p>An tâm chọn quà Giáng sinh với chính sách đổi kích cỡ và màu sắc linh hoạt trong vòng 7 ngày.</p>
             </div>
             <div class="pillar-card">
                 <div class="pillar-icon">
@@ -240,9 +242,9 @@
 <section class="club-banner">
     <div class="container club-banner-inner">
         <div>
-            <span class="section-eyebrow">Khách Hàng Thân Thiết</span>
+            <span class="section-eyebrow">&#10022; Ưu Đãi Mùa Lễ Hội</span>
             <h2>Tài Khoản Thành Viên Leather Shop</h2>
-            <p>Đăng ký tài khoản để lưu địa chỉ nhận hàng mặc định, đặt mua nhanh chóng và tra cứu lịch sử bảo hành đồ da.</p>
+            <p>Đăng ký tài khoản để lưu địa chỉ nhận quà mặc định, đặt mua nhanh chóng và tra cứu lịch sử bảo hành đồ da.</p>
         </div>
         <div style="display: flex; gap: 12px; flex-wrap: wrap;">
             <a href="<%= ctx %>/register" class="btn btn-primary btn-lg">Đăng ký tài khoản</a>
