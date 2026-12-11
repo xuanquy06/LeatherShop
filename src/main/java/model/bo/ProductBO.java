@@ -26,6 +26,10 @@ public class ProductBO {
         return productDAO.findById(id);
     }
 
+    public List<Product> getRelatedProducts(int categoryId, int excludeProductId, int limit) {
+        return productDAO.findRelated(categoryId, excludeProductId, limit);
+    }
+
     public CartItem buildCartItem(int variantId, int quantity) {
         CartItem item = productDAO.findVariantWithProduct(variantId);
         if (item == null || item.getMaxStock() <= 0) {

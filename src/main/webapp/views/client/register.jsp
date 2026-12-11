@@ -1,7 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ page import="util.HtmlUtil" %>
 <%
-    request.setAttribute("PAGE_TITLE", "Đăng ký tài khoản - Atelier Da");
+    request.setAttribute("PAGE_TITLE", "Đăng ký tài khoản | LEATHER SHOP");
     String ctx = request.getContextPath();
     String error = (String) request.getAttribute("ERROR");
     String fullName = (String) request.getAttribute("FULL_NAME");
@@ -14,12 +14,12 @@
 <div class="auth-split">
     <aside class="auth-aside">
         <div>
-            <span class="hero-tag">Thành Viên Atelier Da</span>
+            <span class="hero-kicker">Leather Shop Member</span>
             <h2>Tham Gia Cùng Chúng Tôi</h2>
             <p>Tạo tài khoản để lưu địa chỉ nhận hàng, đặt mua sản phẩm nhanh gọn và tra cứu lịch sử bảo hành đồ da.</p>
         </div>
         <div class="auth-aside-img">
-            <img src="<%= ctx %>/assets/images/crossbody.jpg" alt="Túi da Atelier Da">
+            <img src="<%= ctx %>/assets/images/crossbody.jpg" alt="Túi da Leather Shop">
         </div>
     </aside>
 
@@ -59,7 +59,7 @@
         </form>
 
         <p style="margin-top: 18px; font-size: 0.9rem; color: var(--muted);">
-            Đã có tài khoản? <a href="<%= ctx %>/login" style="color: var(--cognac); font-weight: 700;">Đăng nhập ngay</a>
+            Đã có tài khoản? <a href="<%= ctx %>/login" style="color: var(--th-red); font-weight: 700; text-decoration: underline;">Đăng nhập ngay</a>
         </p>
     </div>
 </div>

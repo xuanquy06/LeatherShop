@@ -5,7 +5,9 @@
 <%@ page import="util.HtmlUtil" %>
 <%
     Product product = (Product) request.getAttribute("PRODUCT");
-    request.setAttribute("PAGE_TITLE", product != null ? product.getName() + " - Atelier Da" : "Chi tiết sản phẩm");
+    @SuppressWarnings("unchecked")
+    List<Product> related = (List<Product>) request.getAttribute("RELATED_PRODUCTS");
+    request.setAttribute("PAGE_TITLE", product != null ? product.getName() + " | LEATHER SHOP" : "Chi tiết sản phẩm | LEATHER SHOP");
     String ctx = request.getContextPath();
     List<ProductVariant> variants = product.getVariants();
     ProductVariant defaultVariant = null;
@@ -23,30 +25,36 @@
 %>
 <jsp:include page="/views/common/header.jsp" />
 
-<nav class="breadcrumb">
+<nav class="breadcrumb" aria-label="Breadcrumb">
     <a href="<%= ctx %>/home">Trang chủ</a>
     <span>/</span>
     <a href="<%= ctx %>/products?category=<%= product.getCategoryId() %>"><%= HtmlUtil.escape(product.getCategoryName()) %></a>
     <span>/</span>
-    <strong style="color: var(--espresso);"><%= HtmlUtil.escape(product.getName()) %></strong>
+    <strong style="color: var(--brand-navy);"><%= HtmlUtil.escape(product.getName()) %></strong>
 </nav>
 
 <div class="detail-layout">
-    <div class="detail-image">
-        <img src="<%= ctx %>/<%= HtmlUtil.escape(product.getImageUrl()) %>" alt="<%= HtmlUtil.escape(product.getName()) %>">
+    <div class="detail-gallery">
+        <div class="detail-image">
+            <img src="<%= ctx %>/<%= HtmlUtil.escape(product.getImageUrl()) %>" alt="<%= HtmlUtil.escape(product.getName()) %>" fetchpriority="high">
+        </div>
+        <div class="detail-gallery-caption">
+            <span>LEATHER SHOP HANDCRAFTED</span>
+            <span><%= HtmlUtil.escape(product.getMaterial()) %></span>
+        </div>
     </div>
 
     <div class="detail-info">
-        <span class="section-eyebrow"><%= HtmlUtil.escape(product.getCategoryName()) %></span>
+        <span class="section-eyebrow">LEATHER SHOP &middot; <%= HtmlUtil.escape(product.getCategoryName()) %></span>
         <h1><%= HtmlUtil.escape(product.getName()) %></h1>
 
         <div class="detail-tags">
             <span class="spec-chip">Chất liệu: <%= HtmlUtil.escape(product.getMaterial()) %></span>
-            <span class="spec-chip">Tổng tồn kho: <%= product.getTotalStock() %> sp</span>
+            <span class="spec-chip">Tổng tồn kho: <%= product.getTotalStock() %> sản phẩm</span>
         </div>
 
         <div class="detail-price"><%= HtmlUtil.formatVnd(product.getPrice()) %></div>
-        <p style="color: var(--text-soft); line-height: 1.7;"><%= HtmlUtil.escape(product.getDescription()) %></p>
+        <p class="detail-desc"><%= HtmlUtil.escape(product.getDescription()) %></p>
 
         <form action="<%= ctx %>/cart" method="post" class="variant-box">
             <input type="hidden" name="action" value="add">
@@ -55,8 +63,8 @@
             <% } else { %>
                 <input type="hidden" id="variantIdInput" name="variantId" value="<%= defaultVariant.getId() %>">
 
-                <div class="form-group" style="margin-bottom: 16px;">
-                    <label>Chọn Màu sắc &amp; Kích cỡ</label>
+                <div class="form-group" style="margin-bottom: 18px;">
+                    <label>Chọn màu sắc &amp; kích cỡ</label>
                     <div class="variant-pills">
                         <% for (ProductVariant v : variants) {
                                boolean isSel = defaultVariant != null && v.getId() == defaultVariant.getId();
@@ -65,8 +73,9 @@
                                     class="variant-pill <%= isSel ? "active" : "" %> <%= isOut ? "out" : "" %>"
                                     data-id="<%= v.getId() %>"
                                     data-stock="<%= v.getStockQuantity() %>"
+                                    aria-pressed="<%= isSel ? "true" : "false" %>"
                                     onclick="selectVariantPill(this)">
-                                <strong><%= HtmlUtil.escape(v.getColor()) %> · <%= HtmlUtil.escape(v.getSize()) %></strong>
+                                <strong><%= HtmlUtil.escape(v.getColor()) %> &middot; <%= HtmlUtil.escape(v.getSize()) %></strong>
                                 <span><%= isOut ? "Hết hàng" : ("Còn " + v.getStockQuantity()) %></span>
                             </button>
                         <% } %>
@@ -74,24 +83,24 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="qtyInput">Số lượng đặt mua</label>
+                    <label for="qtyInput">Số lượng</label>
                     <div class="qty-stepper">
-                        <button type="button" class="qty-btn" onclick="stepQty('qtyInput', -1)">−</button>
+                        <button type="button" class="qty-btn" onclick="stepQty('qtyInput', -1)" aria-label="Giảm số lượng">&minus;</button>
                         <input type="number" id="qtyInput" name="quantity" value="1" min="1" max="99">
-                        <button type="button" class="qty-btn" onclick="stepQty('qtyInput', 1)">+</button>
+                        <button type="button" class="qty-btn" onclick="stepQty('qtyInput', 1)" aria-label="Tăng số lượng">+</button>
                     </div>
                 </div>
 
                 <div id="stockInfo" class="stock-info"></div>
 
-                <div style="margin-top: 18px; display: flex; gap: 12px; flex-wrap: wrap;">
-                    <button type="submit" id="addBtn" class="btn btn-primary btn-lg">
+                <div class="detail-actions" style="margin-top: 20px; display: grid; grid-template-columns: 1fr auto; gap: 10px;">
+                    <button type="submit" id="addBtn" class="btn btn-primary btn-lg" style="width: 100%;">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>
                         </svg>
                         Thêm vào giỏ hàng
                     </button>
-                    <a href="<%= ctx %>/products" class="btn btn-outline btn-lg">Xem thêm sản phẩm</a>
+                    <a href="<%= ctx %>/products" class="btn btn-outline btn-lg">Tiếp tục xem</a>
                 </div>
             <% } %>
         </form>
@@ -99,7 +108,7 @@
         <div class="assurance-list">
             <div class="assurance-item">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                <span>Da thật 100% kiểm định</span>
+                <span>100% Da thật kiểm định</span>
             </div>
             <div class="assurance-item">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
@@ -110,16 +119,56 @@
                 <span>Bảo hành keo chỉ 24T</span>
             </div>
         </div>
+
+        <div class="pdp-meta-panels">
+            <details class="pdp-accordion" open>
+                <summary>Chất liệu &amp; Hướng dẫn bảo quản da thật</summary>
+                <div class="pdp-accordion-body">
+                    Chế tác từ <strong><%= HtmlUtil.escape(product.getMaterial()) %></strong> tuyển chọn. Hạn chế ngâm nước mưa lâu; lau khô bằng khăn mềm và dưỡng xi sáp không màu định kỳ mỗi 2–3 tháng để bề mặt da luôn mềm và bóng đẹp tự nhiên.
+                </div>
+            </details>
+            <details class="pdp-accordion">
+                <summary>Chính sách vận chuyển, kiểm tra COD &amp; Đổi size</summary>
+                <div class="pdp-accordion-body">
+                    Miễn phí giao hàng toàn quốc cho đơn từ 1.000.000 đ. Quý khách được mở hộp kiểm tra đúng mẫu mã, bề mặt da và thử vừa size trước khi thanh toán tiền mặt (COD). Hỗ trợ đổi size trong vòng 7 ngày.
+                </div>
+            </details>
+        </div>
     </div>
 </div>
 
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-    var activePill = document.querySelector(".variant-pill.active");
-    if (activePill && typeof selectVariantPill === "function") {
-        selectVariantPill(activePill);
-    }
-});
-</script>
+<% if (related != null && !related.isEmpty()) { %>
+    <section style="margin-top: 64px; padding-top: 44px; border-top: 1px solid var(--border-light);">
+        <div class="section-header">
+            <div>
+                <span class="section-eyebrow">Gợi Ý Phối Đồ</span>
+                <h2>Sản Phẩm Cùng Danh Mục</h2>
+            </div>
+            <a href="<%= ctx %>/products?category=<%= product.getCategoryId() %>" class="section-link">Xem tất cả &rarr;</a>
+        </div>
+        <div class="product-grid">
+            <% for (Product rp : related) {
+                   String rStockClass = rp.getTotalStock() == 0 ? "out" : (rp.getTotalStock() <= 5 ? "low" : "");
+                   String rStockText = rp.getTotalStock() == 0 ? "Hết hàng" : (rp.getTotalStock() <= 5 ? "Sắp hết" : "Còn hàng"); %>
+                <article class="product-card">
+                    <a href="<%= ctx %>/product?id=<%= rp.getId() %>" class="product-thumb">
+                        <img src="<%= ctx %>/<%= HtmlUtil.escape(rp.getImageUrl()) %>" alt="<%= HtmlUtil.escape(rp.getName()) %>" loading="lazy" decoding="async">
+                        <span class="thumb-badge"><%= HtmlUtil.escape(rp.getCategoryName()) %></span>
+                        <span class="thumb-stock-pill <%= rStockClass %>"><%= rStockText %></span>
+                        <span class="thumb-quickbar">Xem chi tiết</span>
+                    </a>
+                    <div class="product-body">
+                        <div class="product-meta"><%= HtmlUtil.escape(rp.getMaterial()) %></div>
+                        <a href="<%= ctx %>/product?id=<%= rp.getId() %>" class="product-title"><%= HtmlUtil.escape(rp.getName()) %></a>
+                        <div class="product-footer">
+                            <span class="price"><%= HtmlUtil.formatVnd(rp.getPrice()) %></span>
+                            <a href="<%= ctx %>/product?id=<%= rp.getId() %>" class="product-detail-link">Chi tiết</a>
+                        </div>
+                    </div>
+                </article>
+            <% } %>
+        </div>
+    </section>
+<% } %>
 
 <jsp:include page="/views/common/footer.jsp" />

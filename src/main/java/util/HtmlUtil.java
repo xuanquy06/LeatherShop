@@ -1,19 +1,26 @@
 package util;
 
+import java.sql.Timestamp;
 import java.text.NumberFormat;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 
 /**
- * Tiện ích định dạng hiển thị HTML an toàn và tiền tệ VNĐ cho JSP.
+ * Tiện ích định dạng hiển thị HTML an toàn, ngày giờ và tiền tệ VNĐ cho JSP.
  */
 public final class HtmlUtil {
+
+    private static final Locale VI_LOCALE = Locale.of("vi", "VN");
+    private static final DateTimeFormatter DATE_TIME_FMT =
+            DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm").withZone(ZoneId.systemDefault());
 
     private HtmlUtil() {
     }
 
     /** Escape các ký tự HTML đặc biệt để tránh XSS khi render dữ liệu người dùng. */
     public static String escape(String input) {
-        if (input == null) {
+        if (input == null || input.isEmpty()) {
             return "";
         }
         StringBuilder sb = new StringBuilder(input.length() + 16);
@@ -44,8 +51,16 @@ public final class HtmlUtil {
 
     /** Định dạng số tiền VNĐ với dấu chấm ngăn cách hàng nghìn (vd: 1.450.000 đ). */
     public static String formatVnd(long amount) {
-        NumberFormat nf = NumberFormat.getInstance(Locale.of("vi", "VN"));
+        NumberFormat nf = NumberFormat.getInstance(VI_LOCALE);
         return nf.format(amount) + " đ";
+    }
+
+    /** Định dạng thời gian đơn hàng gọn gàng (vd: 05/12/2026 14:30). */
+    public static String formatDateTime(Timestamp ts) {
+        if (ts == null) {
+            return "";
+        }
+        return DATE_TIME_FMT.format(ts.toInstant());
     }
 
     /** Chuyển mã trạng thái đơn hàng sang tiếng Việt. */

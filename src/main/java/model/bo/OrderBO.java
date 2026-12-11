@@ -61,6 +61,10 @@ public class OrderBO {
         return orderDAO.findAll();
     }
 
+    public List<Order> getRecentOrders(int limit) {
+        return orderDAO.findRecent(limit);
+    }
+
     public boolean updateOrderStatus(int orderId, String status) {
         if (!VALID_STATUSES.contains(status)) {
             return false;

@@ -1,7 +1,11 @@
 function toggleMobileNav() {
-    var nav = document.getElementById("mainNavLinks");
+    var nav = document.getElementById("mobileMenu");
+    var btn = document.getElementById("navToggleBtn");
     if (nav) {
-        nav.classList.toggle("open");
+        var isOpen = nav.classList.toggle("open");
+        if (btn) {
+            btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        }
     }
 }
 
@@ -15,13 +19,29 @@ function stepQty(inputId, delta) {
     input.value = next;
 }
 
+function stepCartQty(btn, delta) {
+    if (!btn || !btn.form) return;
+    var input = btn.form.querySelector('input[name="quantity"]');
+    if (!input) return;
+    var min = parseInt(input.min || "1", 10);
+    var max = parseInt(input.max || "99", 10);
+    var current = parseInt(input.value || "1", 10);
+    var next = Math.max(min, Math.min(max, current + delta));
+    if (next !== current) {
+        input.value = next;
+        btn.form.submit();
+    }
+}
+
 function selectVariantPill(btn) {
     if (!btn) return;
     var pills = document.querySelectorAll(".variant-pill");
     for (var i = 0; i < pills.length; i++) {
         pills[i].classList.remove("active");
+        pills[i].setAttribute("aria-pressed", "false");
     }
     btn.classList.add("active");
+    btn.setAttribute("aria-pressed", "true");
 
     var variantInput = document.getElementById("variantIdInput");
     var qtyInput = document.getElementById("qtyInput");
@@ -37,7 +57,7 @@ function selectVariantPill(btn) {
 
     if (stock > 0) {
         if (info) {
-            info.textContent = "Sẵn sàng giao: còn " + stock + " sản phẩm trong kho";
+            info.textContent = "Sẵn sàng giao hàng: còn " + stock + " sản phẩm trong kho";
             info.className = "stock-info";
         }
         if (qtyInput) {
@@ -69,3 +89,117 @@ function dismissAlert(btn) {
         btn.parentElement.style.display = "none";
     }
 }
+
+/* Hero Campaign Carousel */
+var heroIndex = 0;
+var heroTimer = null;
+var heroPaused = false;
+
+function showHeroSlide(index) {
+    var slides = document.querySelectorAll(".hero-slide");
+    var dots = document.querySelectorAll(".hero-dot");
+    if (!slides.length) return;
+    heroIndex = (index + slides.length) % slides.length;
+    for (var i = 0; i < slides.length; i++) {
+        slides[i].classList.toggle("active", i === heroIndex);
+    }
+    for (var j = 0; j < dots.length; j++) {
+        dots[j].classList.toggle("active", j === heroIndex);
+        dots[j].setAttribute("aria-selected", j === heroIndex ? "true" : "false");
+    }
+}
+
+function moveHeroSlide(delta) {
+    showHeroSlide(heroIndex + delta);
+    resetHeroAutoPlay();
+}
+
+function goHeroSlide(index) {
+    showHeroSlide(index);
+    resetHeroAutoPlay();
+}
+
+function resetHeroAutoPlay() {
+    if (heroTimer) {
+        clearInterval(heroTimer);
+    }
+    var slides = document.querySelectorAll(".hero-slide");
+    if (slides.length > 1 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        heroTimer = setInterval(function () {
+            if (!heroPaused) {
+                showHeroSlide(heroIndex + 1);
+            }
+        }, 6500);
+    }
+}
+
+/* Subtle Gentle Holiday Snowfall inside Hero Banner */
+function initHeroSnow() {
+    var canvas = document.getElementById("heroSnowCanvas");
+    if (!canvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    var flakes = [];
+    var count = 38;
+
+    function resize() {
+        canvas.width = canvas.offsetWidth || window.innerWidth;
+        canvas.height = canvas.offsetHeight || 460;
+    }
+    resize();
+    window.addEventListener("resize", resize);
+
+    for (var i = 0; i < count; i++) {
+        flakes.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            r: Math.random() * 2.1 + 0.8,
+            vy: Math.random() * 0.55 + 0.25,
+            vx: (Math.random() - 0.5) * 0.35,
+            a: Math.random() * 0.45 + 0.2
+        });
+    }
+
+    function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (var i = 0; i < flakes.length; i++) {
+            var f = flakes[i];
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(255, 250, 240, " + f.a + ")";
+            ctx.fill();
+            f.y += f.vy;
+            f.x += f.vx;
+            if (f.y > canvas.height) {
+                f.y = -4;
+                f.x = Math.random() * canvas.width;
+            }
+            if (f.x > canvas.width) f.x = 0;
+            if (f.x < 0) f.x = canvas.width;
+        }
+        requestAnimationFrame(draw);
+    }
+    requestAnimationFrame(draw);
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+    var carousel = document.querySelector(".hero-carousel");
+    if (carousel) {
+        carousel.addEventListener("mouseenter", function () { heroPaused = true; });
+        carousel.addEventListener("mouseleave", function () { heroPaused = false; });
+        carousel.addEventListener("focusin", function () { heroPaused = true; });
+        carousel.addEventListener("focusout", function () { heroPaused = false; });
+        carousel.addEventListener("keydown", function (e) {
+            if (e.key === "ArrowLeft") moveHeroSlide(-1);
+            if (e.key === "ArrowRight") moveHeroSlide(1);
+        });
+    }
+    resetHeroAutoPlay();
+    initHeroSnow();
+
+    var activePill = document.querySelector(".variant-pill.active");
+    if (activePill) {
+        selectVariantPill(activePill);
+    }
+});

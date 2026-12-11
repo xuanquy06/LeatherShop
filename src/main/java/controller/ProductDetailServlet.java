@@ -8,14 +8,12 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import model.bean.Product;
-import model.bo.CategoryBO;
 import model.bo.ProductBO;
 
 @WebServlet("/product")
 public class ProductDetailServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;
     private final ProductBO productBO = new ProductBO();
-    private final CategoryBO categoryBO = new CategoryBO();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
@@ -29,7 +27,7 @@ public class ProductDetailServlet extends HttpServlet {
         }
 
         request.setAttribute("PRODUCT", product);
-        request.setAttribute("CATEGORIES", categoryBO.getAllCategories());
+        request.setAttribute("RELATED_PRODUCTS", productBO.getRelatedProducts(product.getCategoryId(), product.getId(), 4));
         request.getRequestDispatcher("/views/client/product-detail.jsp").forward(request, response);
     }
 

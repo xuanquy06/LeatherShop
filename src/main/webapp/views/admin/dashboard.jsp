@@ -3,7 +3,7 @@
 <%@ page import="model.bean.Order" %>
 <%@ page import="util.HtmlUtil" %>
 <%
-    request.setAttribute("PAGE_TITLE", "Quản trị hệ thống - Atelier Da");
+    request.setAttribute("PAGE_TITLE", "Quản trị hệ thống | LEATHER SHOP");
     String ctx = request.getContextPath();
     Integer productCount = (Integer) request.getAttribute("PRODUCT_COUNT");
     Integer orderCount = (Integer) request.getAttribute("ORDER_COUNT");
@@ -16,7 +16,7 @@
 <div class="admin-hero">
     <div>
         <h2>Bảng Điều Khiển Quản Trị</h2>
-        <p>Theo dõi tình hình kinh doanh, sản phẩm tồn kho và xử lý đơn hàng của Atelier Da</p>
+        <p>Theo dõi tình hình kinh doanh, sản phẩm tồn kho và xử lý đơn hàng của Leather Shop</p>
     </div>
     <a href="<%= ctx %>/admin/stats" class="btn btn-gold btn-sm">Xem báo cáo thống kê →</a>
 </div>
@@ -65,14 +65,14 @@
         </div>
         <div>
             <div class="stat-label">Doanh thu ước tính (trừ đơn hủy)</div>
-            <div class="stat-value" style="color: var(--cognac);"><%= HtmlUtil.formatVnd(totalRevenue != null ? totalRevenue : 0L) %></div>
+            <div class="stat-value" style="color: var(--th-red);"><%= HtmlUtil.formatVnd(totalRevenue != null ? totalRevenue : 0L) %></div>
         </div>
     </div>
 </div>
 
 <div class="card table-wrap">
     <div class="section-header" style="margin-bottom: 14px;">
-        <h3 style="font-family: var(--font-serif); font-size: 1.25rem;">Đơn Hàng Gần Nhất</h3>
+        <h3 style="font-size: 1rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--th-navy);">Đơn Hàng Gần Nhất</h3>
         <a href="<%= ctx %>/admin/orders" class="section-link">Quản lý tất cả đơn hàng →</a>
     </div>
     <table>

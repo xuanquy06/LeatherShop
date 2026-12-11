@@ -5,7 +5,7 @@
 <%@ page import="model.bean.ProductVariant" %>
 <%@ page import="util.HtmlUtil" %>
 <%
-    request.setAttribute("PAGE_TITLE", "Quản lý sản phẩm - Admin");
+    request.setAttribute("PAGE_TITLE", "Quản lý sản phẩm | LEATHER SHOP");
     String ctx = request.getContextPath();
     String msg = request.getParameter("msg");
     @SuppressWarnings("unchecked")
@@ -55,7 +55,7 @@
 <div class="admin-two-col">
     <div>
         <div class="card">
-            <h3 style="font-family: var(--font-serif); font-size: 1.25rem; margin-bottom: 16px;">
+            <h3 style="font-size: 1rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--th-navy); margin-bottom: 16px;">
                 <%= editProduct != null ? "Cập Nhật Sản Phẩm #" + editProduct.getId() : "Thêm Sản Phẩm Đồ Da Mới" %>
             </h3>
             <form action="<%= ctx %>/admin/products" method="post" class="form-stack">
@@ -131,7 +131,7 @@
 
         <% if (editProduct != null) { %>
             <div class="card">
-                <h3 style="font-family: var(--font-serif); font-size: 1.2rem; margin-bottom: 12px;">
+                <h3 style="font-size: 0.96rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--th-navy); margin-bottom: 12px;">
                     Biến Thể Màu / Size (#<%= editProduct.getId() %>)
                 </h3>
                 <div class="table-wrap" style="margin-bottom: 16px;">
@@ -174,7 +174,7 @@
     </div>
 
     <div class="card table-wrap">
-        <h3 style="font-family: var(--font-serif); font-size: 1.25rem; margin-bottom: 14px;">
+        <h3 style="font-size: 1rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--th-navy); margin-bottom: 14px;">
             Danh Sách Sản Phẩm (<%= products != null ? products.size() : 0 %>)
         </h3>
         <table>
@@ -194,7 +194,7 @@
                         <td>
                             <div style="display: flex; align-items: center; gap: 10px;">
                                 <img src="<%= ctx %>/<%= HtmlUtil.escape(p.getImageUrl()) %>" alt=""
-                                     style="width: 48px; height: 40px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); flex-shrink: 0;">
+                                     style="width: 52px; height: 40px; object-fit: cover; border: 1px solid var(--border); flex-shrink: 0;">
                                 <div>
                                     <strong><%= HtmlUtil.escape(p.getName()) %></strong><br>
                                     <small style="color: var(--muted);">#<%= p.getId() %> · <%= HtmlUtil.escape(p.getCategoryName()) %></small>
