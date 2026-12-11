@@ -90,7 +90,7 @@ function dismissAlert(btn) {
     }
 }
 
-/* Hero Campaign Carousel with hover-pause & keyboard support */
+/* Hero Campaign Carousel */
 var heroIndex = 0;
 var heroTimer = null;
 var heroPaused = false;
@@ -133,6 +133,56 @@ function resetHeroAutoPlay() {
     }
 }
 
+/* Subtle Gentle Holiday Snowfall inside Hero Banner */
+function initHeroSnow() {
+    var canvas = document.getElementById("heroSnowCanvas");
+    if (!canvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    var flakes = [];
+    var count = 38;
+
+    function resize() {
+        canvas.width = canvas.offsetWidth || window.innerWidth;
+        canvas.height = canvas.offsetHeight || 460;
+    }
+    resize();
+    window.addEventListener("resize", resize);
+
+    for (var i = 0; i < count; i++) {
+        flakes.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            r: Math.random() * 2.1 + 0.8,
+            vy: Math.random() * 0.55 + 0.25,
+            vx: (Math.random() - 0.5) * 0.35,
+            a: Math.random() * 0.45 + 0.2
+        });
+    }
+
+    function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (var i = 0; i < flakes.length; i++) {
+            var f = flakes[i];
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(255, 250, 240, " + f.a + ")";
+            ctx.fill();
+            f.y += f.vy;
+            f.x += f.vx;
+            if (f.y > canvas.height) {
+                f.y = -4;
+                f.x = Math.random() * canvas.width;
+            }
+            if (f.x > canvas.width) f.x = 0;
+            if (f.x < 0) f.x = canvas.width;
+        }
+        requestAnimationFrame(draw);
+    }
+    requestAnimationFrame(draw);
+}
+
 document.addEventListener("DOMContentLoaded", function () {
     var carousel = document.querySelector(".hero-carousel");
     if (carousel) {
@@ -146,6 +196,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
     resetHeroAutoPlay();
+    initHeroSnow();
 
     var activePill = document.querySelector(".variant-pill.active");
     if (activePill) {
