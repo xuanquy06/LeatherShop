@@ -4,7 +4,7 @@
 <%@ page import="model.bean.StatsSummary" %>
 <%@ page import="util.HtmlUtil" %>
 <%
-    request.setAttribute("PAGE_TITLE", "Thống kê doanh thu - Admin");
+    request.setAttribute("PAGE_TITLE", "Thống kê doanh thu | LEATHER SHOP");
     String ctx = request.getContextPath();
     String fromDate = (String) request.getAttribute("FROM_DATE");
     String toDate = (String) request.getAttribute("TO_DATE");
@@ -93,7 +93,7 @@
         </div>
         <div>
             <div class="stat-label">Doanh thu ước tính (trừ đơn hủy)</div>
-            <div class="stat-value" style="color: var(--cognac);"><%= HtmlUtil.formatVnd(summary.getTotalRevenue()) %></div>
+            <div class="stat-value" style="color: var(--th-red);"><%= HtmlUtil.formatVnd(summary.getTotalRevenue()) %></div>
         </div>
     </div>
     <div class="stat-card">
@@ -127,7 +127,7 @@
 
 <div class="stats-two-col">
     <div class="card">
-        <h3 style="font-family: var(--font-serif); font-size: 1.25rem; margin-bottom: 16px;">Doanh Thu Theo Danh Mục</h3>
+        <h3 style="font-size: 1rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--th-navy); margin-bottom: 16px;">Doanh Thu Theo Danh Mục</h3>
         <% if (categoryStats == null || categoryStats.isEmpty()) { %>
             <p style="color: var(--muted);">Chưa có dữ liệu danh mục.</p>
         <% } else {
@@ -147,7 +147,7 @@
     </div>
 
     <div class="card">
-        <h3 style="font-family: var(--font-serif); font-size: 1.25rem; margin-bottom: 16px;">Đơn Hàng Theo Trạng Thái</h3>
+        <h3 style="font-size: 1rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--th-navy); margin-bottom: 16px;">Đơn Hàng Theo Trạng Thái</h3>
         <% if (statusStats == null || statusStats.isEmpty()) { %>
             <p style="color: var(--muted);">Chưa có đơn hàng trong khoảng thời gian đã chọn.</p>
         <% } else {
@@ -174,7 +174,7 @@
 
 <div class="stats-two-col">
     <div class="card table-wrap">
-        <h3 style="font-family: var(--font-serif); font-size: 1.25rem; margin-bottom: 14px;">Top 5 Sản Phẩm Bán Chạy</h3>
+        <h3 style="font-size: 1rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--th-navy); margin-bottom: 14px;">Top 5 Sản Phẩm Bán Chạy</h3>
         <table>
             <thead>
                 <tr>
@@ -202,7 +202,7 @@
     </div>
 
     <div class="card table-wrap">
-        <h3 style="font-family: var(--font-serif); font-size: 1.25rem; margin-bottom: 14px;">Doanh Thu Theo Ngày (14 ngày gần nhất)</h3>
+        <h3 style="font-size: 1rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--th-navy); margin-bottom: 14px;">Doanh Thu Theo Ngày (14 ngày gần nhất)</h3>
         <table>
             <thead>
                 <tr>
@@ -236,7 +236,7 @@
 </div>
 
 <div class="card table-wrap">
-    <h3 style="font-family: var(--font-serif); font-size: 1.25rem; margin-bottom: 14px;">Cảnh Báo Sắp Hết Hàng (Tồn kho &le; 5)</h3>
+    <h3 style="font-size: 1rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--th-navy); margin-bottom: 14px;">Cảnh Báo Sắp Hết Hàng (Tồn kho &le; 5)</h3>
     <table>
         <thead>
             <tr>

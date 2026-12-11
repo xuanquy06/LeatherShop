@@ -4,7 +4,7 @@
 <%@ page import="model.bean.OrderItem" %>
 <%@ page import="util.HtmlUtil" %>
 <%
-    request.setAttribute("PAGE_TITLE", "Đơn hàng của tôi - Atelier Da");
+    request.setAttribute("PAGE_TITLE", "Đơn hàng của tôi | LEATHER SHOP");
     String ctx = request.getContextPath();
     String placed = request.getParameter("placed");
     @SuppressWarnings("unchecked")
@@ -21,7 +21,7 @@
         <span class="step-item active">✓ 3. Đặt hàng thành công</span>
     </div>
     <div class="alert alert-success">
-        <span>Đặt hàng thành công! Mã đơn hàng của bạn là <strong>#<%= HtmlUtil.escape(placed) %></strong>. Atelier Da sẽ sớm xác nhận và giao hàng.</span>
+        <span>Đặt hàng thành công! Mã đơn hàng của bạn là <strong>#<%= HtmlUtil.escape(placed) %></strong>. Leather Shop sẽ sớm xác nhận và giao hàng.</span>
         <button type="button" class="alert-close" onclick="dismissAlert(this)">&times;</button>
     </div>
 <% } %>
@@ -36,7 +36,7 @@
 
 <% if (orders == null || orders.isEmpty()) { %>
     <div class="card" style="text-align: center; padding: 50px 24px;">
-        <h3 style="font-family: var(--font-serif); margin-bottom: 8px;">Bạn chưa có đơn hàng nào</h3>
+        <h3 style="font-size: 1.15rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--th-navy); margin-bottom: 8px;">Bạn chưa có đơn hàng nào</h3>
         <p style="margin-bottom: 18px; color: var(--muted);">Hãy chọn cho mình một đôi giày da hoặc phụ kiện ưng ý nhé.</p>
         <a href="<%= ctx %>/products" class="btn btn-primary">Khám phá bộ sưu tập</a>
     </div>
@@ -45,16 +45,19 @@
         <div class="card">
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 14px;">
                 <div>
-                    <strong style="font-size: 1.05rem;">Đơn hàng #<%= o.getId() %></strong>
-                    <span style="color: var(--muted); font-size: 0.86rem; margin-left: 10px;"><%= o.getCreatedAt() %></span>
+                    <strong style="font-size: 1.05rem; color: var(--brand-navy);">Đơn hàng #<%= o.getId() %></strong>
+                    <span style="color: var(--muted); font-size: 0.85rem; margin-left: 10px;"><%= HtmlUtil.formatDateTime(o.getCreatedAt()) %></span>
                 </div>
                 <span class="badge <%= HtmlUtil.statusBadgeClass(o.getStatus()) %>">
                     <%= HtmlUtil.statusLabel(o.getStatus()) %>
                 </span>
             </div>
-            <p style="font-size: 0.92rem; margin-bottom: 14px; color: var(--text-soft);">
-                <strong>Người nhận:</strong> <%= HtmlUtil.escape(o.getReceiverName()) %> (<%= HtmlUtil.escape(o.getPhone()) %>) ·
+            <p style="font-size: 0.9rem; margin-bottom: 14px; color: var(--text-soft);">
+                <strong>Người nhận:</strong> <%= HtmlUtil.escape(o.getReceiverName()) %> (<%= HtmlUtil.escape(o.getPhone()) %>) &middot;
                 <strong>Địa chỉ:</strong> <%= HtmlUtil.escape(o.getShippingAddress()) %>
+                <% if (o.getNote() != null && !o.getNote().isEmpty()) { %>
+                    &middot; <strong>Ghi chú:</strong> <%= HtmlUtil.escape(o.getNote()) %>
+                <% } %>
             </p>
             <div class="table-wrap">
                 <table>

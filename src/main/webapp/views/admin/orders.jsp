@@ -4,7 +4,7 @@
 <%@ page import="model.bean.OrderItem" %>
 <%@ page import="util.HtmlUtil" %>
 <%
-    request.setAttribute("PAGE_TITLE", "Quản lý đơn hàng - Admin");
+    request.setAttribute("PAGE_TITLE", "Quản lý đơn hàng | LEATHER SHOP");
     String ctx = request.getContextPath();
     String msg = request.getParameter("msg");
     @SuppressWarnings("unchecked")
@@ -68,7 +68,7 @@
                     <tr>
                         <td>
                             <strong>#<%= o.getId() %></strong><br>
-                            <small style="color: var(--muted);"><%= o.getCreatedAt() %></small>
+                            <small style="color: var(--muted);"><%= HtmlUtil.formatDateTime(o.getCreatedAt()) %></small>
                         </td>
                         <td>
                             <strong><%= HtmlUtil.escape(o.getReceiverName()) %></strong><br>

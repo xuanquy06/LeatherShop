@@ -4,7 +4,7 @@
 <%@ page import="model.bean.User" %>
 <%@ page import="util.HtmlUtil" %>
 <%
-    request.setAttribute("PAGE_TITLE", "Thanh toán đơn hàng - Atelier Da");
+    request.setAttribute("PAGE_TITLE", "Thanh toán đơn hàng | LEATHER SHOP");
     String ctx = request.getContextPath();
     User user = (User) session.getAttribute("USER");
     @SuppressWarnings("unchecked")
@@ -47,7 +47,7 @@
 
 <div class="checkout-grid">
     <form class="card form-stack" action="<%= ctx %>/checkout" method="post">
-        <h3 style="font-family: var(--font-serif); font-size: 1.3rem;">Thông Tin Người Nhận</h3>
+        <h3 style="font-size: 1rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--th-navy);">Thông Tin Người Nhận</h3>
         <div class="form-group">
             <label for="receiverName">Họ và tên người nhận *</label>
             <input type="text" id="receiverName" name="receiverName" required value="<%= HtmlUtil.escape(receiverName) %>">
@@ -64,20 +64,20 @@
             <label for="note">Ghi chú cho đơn vị vận chuyển (tùy chọn)</label>
             <input type="text" id="note" name="note" value="<%= HtmlUtil.escape(note) %>" placeholder="Ví dụ: Giao giờ hành chính, gọi trước khi giao">
         </div>
-        <div style="background: var(--cream); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; font-size: 0.88rem;">
+        <div style="background: var(--th-gray-50); border: 1px solid var(--border); border-left: 3px solid var(--th-navy); padding: 12px 14px; font-size: 0.86rem;">
             <strong>Phương thức thanh toán:</strong> Thanh toán tiền mặt khi nhận hàng (COD) — được kiểm tra hàng trước khi trả tiền.
         </div>
         <button type="submit" class="btn btn-primary btn-lg">Hoàn tất đặt hàng</button>
     </form>
 
     <aside class="card summary-sticky">
-        <h3 style="font-family: var(--font-serif); font-size: 1.3rem; margin-bottom: 14px;">Chi Tiết Đơn Hàng</h3>
+        <h3 style="font-size: 1rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--th-navy); margin-bottom: 14px;">Chi Tiết Đơn Hàng</h3>
         <% if (cart != null) {
                for (CartItem item : cart.values()) {
                    total += item.getSubtotal(); %>
             <div style="display: flex; justify-content: space-between; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--border); gap: 12px;">
                 <div style="display: flex; align-items: center; gap: 10px;">
-                    <img src="<%= ctx %>/<%= HtmlUtil.escape(item.getImageUrl()) %>" alt="" style="width: 48px; height: 40px; object-fit: cover; border-radius: 6px;">
+                    <img src="<%= ctx %>/<%= HtmlUtil.escape(item.getImageUrl()) %>" alt="" style="width: 52px; height: 40px; object-fit: cover; border: 1px solid var(--border);">
                     <div>
                         <strong style="font-size: 0.92rem;"><%= HtmlUtil.escape(item.getProductName()) %></strong><br>
                         <small style="color: var(--muted);">
