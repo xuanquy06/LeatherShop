@@ -295,15 +295,18 @@ public class ProductDAO {
     }
 
     public boolean addOrUpdateVariant(int productId, String color, String size, int stockQuantity) {
+        int safeStock = Math.max(0, stockQuantity);
         String sql = "INSERT INTO product_variants (product_id, color, size, stock_quantity) VALUES (?, ?, ?, ?) "
-                   + "ON DUPLICATE KEY UPDATE stock_quantity = VALUES(stock_quantity)";
+                   + "ON DUPLICATE KEY UPDATE stock_quantity = ?";
         try (Connection conn = DBConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, productId);
             ps.setString(2, color);
             ps.setString(3, size);
-            ps.setInt(4, Math.max(0, stockQuantity));
-            return ps.executeUpdate() > 0;
+            ps.setInt(4, safeStock);
+            ps.setInt(5, safeStock);
+            ps.executeUpdate();
+            return true;
         } catch (SQLException e) {
             e.printStackTrace();
         }

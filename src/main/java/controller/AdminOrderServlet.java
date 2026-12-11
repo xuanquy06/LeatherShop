@@ -1,14 +1,13 @@
 package controller;
 
 import java.io.IOException;
-import java.net.URLEncoder;
-import java.nio.charset.StandardCharsets;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 import model.bo.OrderBO;
 
 @WebServlet("/admin/orders")
@@ -20,7 +19,7 @@ public class AdminOrderServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         request.setAttribute("ORDERS", orderBO.getAllOrders());
-        request.getRequestDispatcher("/views/admin/orders.jsp").forward(request, response);
+        request.getRequestDispatcher("/WEB-INF/views/admin/orders.jsp").forward(request, response);
     }
 
     @Override
@@ -34,8 +33,10 @@ public class AdminOrderServlet extends HttpServlet {
                 ? "Đã cập nhật trạng thái đơn hàng #" + orderId + "."
                 : "Không thể cập nhật trạng thái đơn hàng.";
 
-        response.sendRedirect(request.getContextPath() + "/admin/orders?msg="
-                + URLEncoder.encode(msg, StandardCharsets.UTF_8));
+        HttpSession session = request.getSession();
+        session.setAttribute("ADMIN_MSG", msg);
+        session.setAttribute("ADMIN_MSG_TYPE", ok ? "success" : "error");
+        response.sendRedirect(request.getContextPath() + "/admin/orders");
     }
 
     private int parseInt(String raw, int fallback) {

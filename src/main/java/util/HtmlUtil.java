@@ -11,7 +11,7 @@ import java.util.Locale;
  */
 public final class HtmlUtil {
 
-    private static final Locale VI_LOCALE = Locale.of("vi", "VN");
+    private static final Locale VI_LOCALE = Locale.forLanguageTag("vi-VN");
     private static final DateTimeFormatter DATE_TIME_FMT =
             DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm").withZone(ZoneId.systemDefault());
 

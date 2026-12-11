@@ -28,7 +28,7 @@ public class ProductDetailServlet extends HttpServlet {
 
         request.setAttribute("PRODUCT", product);
         request.setAttribute("RELATED_PRODUCTS", productBO.getRelatedProducts(product.getCategoryId(), product.getId(), 4));
-        request.getRequestDispatcher("/views/client/product-detail.jsp").forward(request, response);
+        request.getRequestDispatcher("/WEB-INF/views/client/product-detail.jsp").forward(request, response);
     }
 
     private int parseId(String raw) {

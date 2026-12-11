@@ -29,6 +29,6 @@ public class AdminStatsServlet extends HttpServlet {
         request.setAttribute("DAILY_STATS", statsBO.getRevenueByDate(fromDate, toDate, 14));
         request.setAttribute("LOW_STOCK", statsBO.getLowStockVariants(5));
 
-        request.getRequestDispatcher("/views/admin/stats.jsp").forward(request, response);
+        request.getRequestDispatcher("/WEB-INF/views/admin/stats.jsp").forward(request, response);
     }
 }

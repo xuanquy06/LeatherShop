@@ -7,6 +7,7 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -35,8 +36,10 @@ public class OrderDAO {
             try {
                 long verifiedTotal = 0;
                 List<CartItem> verifiedItems = new ArrayList<>();
+                List<CartItem> sortedItems = new ArrayList<>(items);
+                sortedItems.sort(Comparator.comparingInt(CartItem::getVariantId));
 
-                for (CartItem item : items) {
+                for (CartItem item : sortedItems) {
                     try (PreparedStatement psLock = conn.prepareStatement(lockSql)) {
                         psLock.setInt(1, item.getVariantId());
                         try (ResultSet rs = psLock.executeQuery()) {
@@ -317,6 +320,54 @@ public class OrderDAO {
                     psUpdate.setString(1, newStatus);
                     psUpdate.setInt(2, orderId);
                     updated = psUpdate.executeUpdate() > 0;
+                }
+                conn.commit();
+                return updated;
+            } catch (SQLException ex) {
+                conn.rollback();
+                throw ex;
+            } finally {
+                conn.setAutoCommit(true);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    /**
+     * Khách hàng tự hủy đơn khi đơn vẫn ở trạng thái PENDING và hoàn lại tồn kho trong cùng Transaction.
+     */
+    public boolean cancelOrderByCustomer(int orderId, int userId) {
+        String lockOrderSql = "SELECT status FROM orders WHERE id = ? AND user_id = ? FOR UPDATE";
+        String restoreStockSql = "UPDATE product_variants pv "
+                               + "JOIN order_items oi ON oi.variant_id = pv.id "
+                               + "SET pv.stock_quantity = pv.stock_quantity + oi.quantity "
+                               + "WHERE oi.order_id = ?";
+        String cancelOrderSql = "UPDATE orders SET status = 'CANCELLED' WHERE id = ? AND user_id = ?";
+
+        try (Connection conn = DBConnection.getConnection()) {
+            conn.setAutoCommit(false);
+            try {
+                try (PreparedStatement psLock = conn.prepareStatement(lockOrderSql)) {
+                    psLock.setInt(1, orderId);
+                    psLock.setInt(2, userId);
+                    try (ResultSet rs = psLock.executeQuery()) {
+                        if (!rs.next() || !"PENDING".equals(rs.getString("status"))) {
+                            conn.rollback();
+                            return false;
+                        }
+                    }
+                }
+                try (PreparedStatement psRestore = conn.prepareStatement(restoreStockSql)) {
+                    psRestore.setInt(1, orderId);
+                    psRestore.executeUpdate();
+                }
+                boolean updated;
+                try (PreparedStatement psCancel = conn.prepareStatement(cancelOrderSql)) {
+                    psCancel.setInt(1, orderId);
+                    psCancel.setInt(2, userId);
+                    updated = psCancel.executeUpdate() > 0;
                 }
                 conn.commit();
                 return updated;

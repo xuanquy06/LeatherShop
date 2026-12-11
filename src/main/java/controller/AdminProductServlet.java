@@ -1,14 +1,13 @@
 package controller;
 
 import java.io.IOException;
-import java.net.URLEncoder;
-import java.nio.charset.StandardCharsets;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 import model.bean.Product;
 import model.bo.CategoryBO;
 import model.bo.ProductBO;
@@ -31,7 +30,7 @@ public class AdminProductServlet extends HttpServlet {
             request.setAttribute("EDIT_PRODUCT", editProduct);
         }
 
-        request.getRequestDispatcher("/views/admin/products.jsp").forward(request, response);
+        request.getRequestDispatcher("/WEB-INF/views/admin/products.jsp").forward(request, response);
     }
 
     @Override
@@ -39,6 +38,7 @@ public class AdminProductServlet extends HttpServlet {
             throws ServletException, IOException {
         String action = request.getParameter("action");
         String msg;
+        boolean isError = false;
         String extraQuery = "";
 
         if ("create".equals(action)) {
@@ -53,7 +53,8 @@ public class AdminProductServlet extends HttpServlet {
             int stock = parseInt(request.getParameter("stockQuantity"), 0);
 
             String err = productBO.createProduct(categoryId, name, material, description, price, imageUrl, color, size, stock);
-            msg = (err == null) ? "Đã thêm sản phẩm mới thành công." : err;
+            isError = (err != null);
+            msg = !isError ? "Đã thêm sản phẩm mới thành công." : err;
         } else if ("update".equals(action)) {
             int id = parseInt(request.getParameter("id"), -1);
             int categoryId = parseInt(request.getParameter("categoryId"), 1);
@@ -64,26 +65,32 @@ public class AdminProductServlet extends HttpServlet {
             String imageUrl = request.getParameter("imageUrl");
 
             String err = productBO.updateProduct(id, categoryId, name, material, description, price, imageUrl);
-            msg = (err == null) ? "Đã cập nhật thông tin sản phẩm #" + id + "." : err;
-            extraQuery = "&editId=" + id;
+            isError = (err != null);
+            msg = !isError ? "Đã cập nhật thông tin sản phẩm #" + id + "." : err;
+            extraQuery = "?editId=" + id;
         } else if ("toggle".equals(action)) {
             int id = parseInt(request.getParameter("id"), -1);
-            productBO.toggleStatus(id);
-            msg = "Đã đổi trạng thái hiển thị sản phẩm #" + id + ".";
+            boolean ok = productBO.toggleStatus(id);
+            isError = !ok;
+            msg = ok ? "Đã đổi trạng thái hiển thị sản phẩm #" + id + "." : "Không thể đổi trạng thái sản phẩm #" + id + ".";
         } else if ("saveVariant".equals(action)) {
             int productId = parseInt(request.getParameter("productId"), -1);
             String color = request.getParameter("color");
             String size = request.getParameter("size");
             int stock = parseInt(request.getParameter("stockQuantity"), 0);
             String err = productBO.saveVariant(productId, color, size, stock);
-            msg = (err == null) ? "Đã lưu biến thể màu/size thành công." : err;
-            extraQuery = "&editId=" + productId;
+            isError = (err != null);
+            msg = !isError ? "Đã lưu biến thể màu/size thành công." : err;
+            extraQuery = "?editId=" + productId;
         } else {
+            isError = true;
             msg = "Thao tác không hợp lệ.";
         }
 
-        response.sendRedirect(request.getContextPath() + "/admin/products?msg="
-                + URLEncoder.encode(msg, StandardCharsets.UTF_8) + extraQuery);
+        HttpSession session = request.getSession();
+        session.setAttribute("ADMIN_MSG", msg);
+        session.setAttribute("ADMIN_MSG_TYPE", isError ? "error" : "success");
+        response.sendRedirect(request.getContextPath() + "/admin/products" + extraQuery);
     }
 
     private int parseInt(String raw, int fallback) {

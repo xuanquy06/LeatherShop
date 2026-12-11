@@ -72,6 +72,13 @@ public class OrderBO {
         return orderDAO.updateStatus(orderId, status);
     }
 
+    public boolean cancelCustomerOrder(int orderId, int userId) {
+        if (orderId <= 0 || userId <= 0) {
+            return false;
+        }
+        return orderDAO.cancelOrderByCustomer(orderId, userId);
+    }
+
     public int countOrders() {
         return orderDAO.countOrders();
     }

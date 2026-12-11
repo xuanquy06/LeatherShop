@@ -45,4 +45,44 @@ public class UserBO {
         }
         return null;
     }
+
+    public String updateProfile(User user, String fullName, String phone, String address) {
+        if (user == null) {
+            return "Phiên đăng nhập đã hết hạn.";
+        }
+        if (fullName == null || fullName.trim().isEmpty()) {
+            return "Vui lòng nhập họ và tên.";
+        }
+        String cleanName = fullName.trim();
+        String cleanPhone = phone != null ? phone.trim() : "";
+        String cleanAddress = address != null ? address.trim() : "";
+
+        if (!userDAO.updateProfile(user.getId(), cleanName, cleanPhone, cleanAddress)) {
+            return "Không thể cập nhật thông tin tài khoản.";
+        }
+        user.setFullName(cleanName);
+        user.setPhone(cleanPhone);
+        user.setAddress(cleanAddress);
+        return null;
+    }
+
+    public String changePassword(int userId, String currentPassword, String newPassword, String confirmPassword) {
+        if (currentPassword == null || currentPassword.isEmpty()) {
+            return "Vui lòng nhập mật khẩu hiện tại.";
+        }
+        if (newPassword == null || newPassword.length() < 6) {
+            return "Mật khẩu mới phải có ít nhất 6 ký tự.";
+        }
+        if (!newPassword.equals(confirmPassword)) {
+            return "Mật khẩu nhập lại không khớp.";
+        }
+        if (newPassword.equals(currentPassword)) {
+            return "Mật khẩu mới phải khác mật khẩu hiện tại.";
+        }
+        boolean ok = userDAO.updatePassword(
+                userId,
+                PasswordUtil.sha256(currentPassword),
+                PasswordUtil.sha256(newPassword));
+        return ok ? null : "Mật khẩu hiện tại không chính xác.";
+    }
 }

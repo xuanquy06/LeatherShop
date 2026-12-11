@@ -29,10 +29,10 @@ public class AuthServlet extends HttpServlet {
             return;
         }
         if ("/register".equals(path)) {
-            request.getRequestDispatcher("/views/client/register.jsp").forward(request, response);
+            request.getRequestDispatcher("/WEB-INF/views/client/register.jsp").forward(request, response);
             return;
         }
-        request.getRequestDispatcher("/views/client/login.jsp").forward(request, response);
+        request.getRequestDispatcher("/WEB-INF/views/client/login.jsp").forward(request, response);
     }
 
     @Override
@@ -56,7 +56,7 @@ public class AuthServlet extends HttpServlet {
         if (user == null) {
             request.setAttribute("ERROR", "Email hoặc mật khẩu không chính xác.");
             request.setAttribute("EMAIL", email != null ? email : "");
-            request.getRequestDispatcher("/views/client/login.jsp").forward(request, response);
+            request.getRequestDispatcher("/WEB-INF/views/client/login.jsp").forward(request, response);
             return;
         }
 
@@ -64,12 +64,15 @@ public class AuthServlet extends HttpServlet {
         if (!session.isNew()) {
             request.changeSessionId();
         }
+        user.setPassword(null);
         session.setAttribute("USER", user);
 
         if ("checkout".equals(redirect)) {
             response.sendRedirect(request.getContextPath() + "/checkout");
         } else if ("orders".equals(redirect)) {
             response.sendRedirect(request.getContextPath() + "/orders");
+        } else if ("profile".equals(redirect)) {
+            response.sendRedirect(request.getContextPath() + "/profile");
         } else if (user.isAdmin()) {
             response.sendRedirect(request.getContextPath() + "/admin");
         } else {
@@ -92,7 +95,7 @@ public class AuthServlet extends HttpServlet {
             request.setAttribute("EMAIL", email);
             request.setAttribute("PHONE", phone);
             request.setAttribute("ADDRESS", address);
-            request.getRequestDispatcher("/views/client/register.jsp").forward(request, response);
+            request.getRequestDispatcher("/WEB-INF/views/client/register.jsp").forward(request, response);
             return;
         }
 

@@ -33,7 +33,7 @@ public class CheckoutServlet extends HttpServlet {
             response.sendRedirect(request.getContextPath() + "/cart");
             return;
         }
-        request.getRequestDispatcher("/views/client/checkout.jsp").forward(request, response);
+        request.getRequestDispatcher("/WEB-INF/views/client/checkout.jsp").forward(request, response);
     }
 
     @Override
@@ -67,7 +67,7 @@ public class CheckoutServlet extends HttpServlet {
             request.setAttribute("PHONE", phone);
             request.setAttribute("SHIPPING_ADDRESS", shippingAddress);
             request.setAttribute("NOTE", note);
-            request.getRequestDispatcher("/views/client/checkout.jsp").forward(request, response);
+            request.getRequestDispatcher("/WEB-INF/views/client/checkout.jsp").forward(request, response);
         }
     }
 }

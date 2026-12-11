@@ -9,6 +9,58 @@ function toggleMobileNav() {
     }
 }
 
+function toggleUserMenu(event) {
+    if (event) {
+        event.stopPropagation();
+    }
+    closeCatMenu();
+    var menu = document.getElementById("userMenu");
+    var btn = document.getElementById("userMenuBtn");
+    if (menu) {
+        var isOpen = menu.classList.toggle("open");
+        if (btn) {
+            btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        }
+    }
+}
+
+function closeUserMenu() {
+    var menu = document.getElementById("userMenu");
+    var btn = document.getElementById("userMenuBtn");
+    if (menu && menu.classList.contains("open")) {
+        menu.classList.remove("open");
+        if (btn) {
+            btn.setAttribute("aria-expanded", "false");
+        }
+    }
+}
+
+function toggleCatMenu(event) {
+    if (event) {
+        event.stopPropagation();
+    }
+    closeUserMenu();
+    var menu = document.getElementById("catMenu");
+    var btn = document.getElementById("catMenuBtn");
+    if (menu) {
+        var isOpen = menu.classList.toggle("open");
+        if (btn) {
+            btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        }
+    }
+}
+
+function closeCatMenu() {
+    var menu = document.getElementById("catMenu");
+    var btn = document.getElementById("catMenuBtn");
+    if (menu && menu.classList.contains("open")) {
+        menu.classList.remove("open");
+        if (btn) {
+            btn.setAttribute("aria-expanded", "false");
+        }
+    }
+}
+
 function stepQty(inputId, delta) {
     var input = document.getElementById(inputId);
     if (!input || input.disabled) return;
@@ -87,6 +139,19 @@ function selectVariantPill(btn) {
 function dismissAlert(btn) {
     if (btn && btn.parentElement) {
         btn.parentElement.style.display = "none";
+    }
+}
+
+function fillVariantForm(btn) {
+    if (!btn) return;
+    var colorInput = document.getElementById("variantColorInput");
+    var sizeInput = document.getElementById("variantSizeInput");
+    var stockInput = document.getElementById("variantStockInput");
+    if (colorInput) colorInput.value = btn.getAttribute("data-color") || "";
+    if (sizeInput) sizeInput.value = btn.getAttribute("data-size") || "";
+    if (stockInput) {
+        stockInput.value = btn.getAttribute("data-stock") || "0";
+        stockInput.focus();
     }
 }
 
@@ -202,4 +267,22 @@ document.addEventListener("DOMContentLoaded", function () {
     if (activePill) {
         selectVariantPill(activePill);
     }
+
+    document.addEventListener("click", function (e) {
+        var userMenu = document.getElementById("userMenu");
+        if (userMenu && !userMenu.contains(e.target)) {
+            closeUserMenu();
+        }
+        var catMenu = document.getElementById("catMenu");
+        if (catMenu && !catMenu.contains(e.target)) {
+            closeCatMenu();
+        }
+    });
+
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+            closeUserMenu();
+            closeCatMenu();
+        }
+    });
 });

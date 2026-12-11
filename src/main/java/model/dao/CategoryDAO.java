@@ -13,7 +13,7 @@ public class CategoryDAO {
 
     public List<Category> findAll() {
         List<Category> list = new ArrayList<>();
-        String sql = "SELECT id, name, description FROM categories ORDER BY id ASC";
+        String sql = "SELECT id, name, description, image_url FROM categories ORDER BY id ASC";
         try (Connection conn = DBConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
@@ -21,7 +21,8 @@ public class CategoryDAO {
                 list.add(new Category(
                         rs.getInt("id"),
                         rs.getString("name"),
-                        rs.getString("description")));
+                        rs.getString("description"),
+                        rs.getString("image_url")));
             }
         } catch (SQLException e) {
             e.printStackTrace();
@@ -30,7 +31,7 @@ public class CategoryDAO {
     }
 
     public Category findById(int id) {
-        String sql = "SELECT id, name, description FROM categories WHERE id = ?";
+        String sql = "SELECT id, name, description, image_url FROM categories WHERE id = ?";
         try (Connection conn = DBConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, id);
@@ -39,7 +40,8 @@ public class CategoryDAO {
                     return new Category(
                             rs.getInt("id"),
                             rs.getString("name"),
-                            rs.getString("description"));
+                            rs.getString("description"),
+                            rs.getString("image_url"));
                 }
             }
         } catch (SQLException e) {

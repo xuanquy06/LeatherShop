@@ -35,7 +35,7 @@ public class ProductListServlet extends HttpServlet {
         request.setAttribute("SELECTED_MATERIAL", material != null ? material.trim() : "");
         request.setAttribute("SORT", sort);
 
-        request.getRequestDispatcher("/views/client/products.jsp").forward(request, response);
+        request.getRequestDispatcher("/WEB-INF/views/client/products.jsp").forward(request, response);
     }
 
     private Integer parseIntOrNull(String value) {

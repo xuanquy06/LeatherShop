@@ -118,7 +118,7 @@ public class ProductBO {
 
     private String normalizeImageUrl(String imageUrl) {
         if (imageUrl == null || imageUrl.trim().isEmpty()) {
-            return "assets/images/loafer.jpg";
+            return "assets/images/products/sp-1.webp";
         }
         return imageUrl.trim();
     }

@@ -20,7 +20,7 @@ public class HomeServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         request.setAttribute("CATEGORIES", categoryBO.getAllCategories());
-        request.setAttribute("FEATURED_PRODUCTS", productBO.getFeaturedProducts(8));
-        request.getRequestDispatcher("/views/client/home.jsp").forward(request, response);
+        request.setAttribute("FEATURED_PRODUCTS", productBO.getFeaturedProducts(16));
+        request.getRequestDispatcher("/WEB-INF/views/client/home.jsp").forward(request, response);
     }
 }

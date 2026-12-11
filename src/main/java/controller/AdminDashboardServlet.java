@@ -23,6 +23,6 @@ public class AdminDashboardServlet extends HttpServlet {
         request.setAttribute("ORDER_COUNT", orderBO.countOrders());
         request.setAttribute("TOTAL_REVENUE", orderBO.getTotalRevenue());
         request.setAttribute("RECENT_ORDERS", orderBO.getRecentOrders(5));
-        request.getRequestDispatcher("/views/admin/dashboard.jsp").forward(request, response);
+        request.getRequestDispatcher("/WEB-INF/views/admin/dashboard.jsp").forward(request, response);
     }
 }
