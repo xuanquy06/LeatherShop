@@ -65,7 +65,7 @@
             <input type="text" id="note" name="note" value="<%= HtmlUtil.escape(note) %>" placeholder="Ví dụ: Giao giờ hành chính, gọi trước khi giao">
         </div>
         <div style="background: var(--th-gray-50); border: 1px solid var(--border); border-left: 3px solid var(--th-navy); padding: 12px 14px; font-size: 0.86rem;">
-            <strong>Phương thức thanh toán:</strong> Thanh toán tiền mặt khi nhận hàng (COD) — được kiểm tra hàng trước khi trả tiền.
+            <strong>Phương thức thanh toán:</strong> Thanh toán tiền mặt khi nhận hàng (COD) - được kiểm tra hàng trước khi trả tiền.
         </div>
         <button type="submit" class="btn btn-primary btn-lg">Hoàn tất đặt hàng</button>
     </form>

@@ -52,7 +52,7 @@
 <div class="xmas-page-banner">
     <span class="section-eyebrow">&#10022; Bộ Sưu Tập Đồ Da Mùa Giáng Sinh</span>
     <h1><%= HtmlUtil.escape(activeCatName) %></h1>
-    <p>Chế tác từ da bò nguyên tấm tuyển chọn — món quà ấm áp, sang trọng và bền bỉ cho mùa lễ hội cuối năm.</p>
+    <p>Chế tác từ da bò nguyên tấm tuyển chọn - món quà ấm áp, sang trọng và bền bỉ cho mùa lễ hội cuối năm.</p>
 </div>
 
 <div class="catalog-layout">
@@ -136,7 +136,7 @@
                     <input type="hidden" name="material" value="<%= HtmlUtil.escape(selectedMat) %>">
                 <% } %>
                 <label for="sort" style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-muted); white-space: nowrap;">Sắp xếp:</label>
-                <select id="sort" name="sort" onchange="this.form.submit()" style="width: auto; min-width: 175px; padding: 8px 12px; font-size: 0.82rem;">
+                <select id="sort" name="sort" onchange="submitPartialForm(this.form)" style="width: auto; min-width: 175px; padding: 8px 12px; font-size: 0.82rem;">
                     <option value="newest" <%= "newest".equals(sort) ? "selected" : "" %>>Mới nhất</option>
                     <option value="price_asc" <%= "price_asc".equals(sort) ? "selected" : "" %>>Giá: Thấp đến cao</option>
                     <option value="price_desc" <%= "price_desc".equals(sort) ? "selected" : "" %>>Giá: Cao đến thấp</option>

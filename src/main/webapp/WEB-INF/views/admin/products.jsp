@@ -107,9 +107,9 @@
                 </div>
 
                 <% if (editProduct == null) { %>
-                    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;">
+                    <div class="admin-variant-init-grid">
                         <div class="form-group">
-                            <label>Màu khởi tạo *</label>
+                            <label>Màu *</label>
                             <input type="text" name="color" required value="Đen">
                         </div>
                         <div class="form-group">
@@ -186,43 +186,42 @@
         <% } %>
     </div>
 
-    <div class="card table-wrap">
+    <div class="card table-wrap admin-products-card">
         <h3 style="font-size: 1rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--th-navy); margin-bottom: 14px;">
             Danh Sách Sản Phẩm (<%= products != null ? products.size() : 0 %>)
         </h3>
-        <table>
+        <table class="admin-products-table">
             <thead>
                 <tr>
-                    <th>Sản phẩm</th>
-                    <th>Giá bán</th>
-                    <th>Tổng kho</th>
-                    <th>Trạng thái</th>
-                    <th>Thao tác</th>
+                    <th class="col-product">Sản phẩm</th>
+                    <th class="col-price">Giá bán</th>
+                    <th class="col-stock">Kho</th>
+                    <th class="col-status">Trạng thái</th>
+                    <th class="col-actions">Thao tác</th>
                 </tr>
             </thead>
             <tbody>
                 <% if (products != null) {
                        for (Product p : products) { %>
                     <tr>
-                        <td>
-                            <div style="display: flex; align-items: center; gap: 10px;">
-                                <img src="<%= ctx %>/<%= HtmlUtil.escape(p.getImageUrl()) %>" alt=""
-                                     style="width: 52px; height: 40px; object-fit: cover; border: 1px solid var(--border); flex-shrink: 0;">
-                                <div>
-                                    <strong><%= HtmlUtil.escape(p.getName()) %></strong><br>
-                                    <small style="color: var(--muted);">#<%= p.getId() %> · <%= HtmlUtil.escape(p.getCategoryName()) %></small>
+                        <td class="col-product">
+                            <div class="admin-product-cell">
+                                <img src="<%= ctx %>/<%= HtmlUtil.escape(p.getImageUrl()) %>" alt="" class="admin-product-thumb">
+                                <div class="admin-product-info">
+                                    <strong><%= HtmlUtil.escape(p.getName()) %></strong>
+                                    <small>#<%= p.getId() %> · <%= HtmlUtil.escape(p.getCategoryName()) %></small>
                                 </div>
                             </div>
                         </td>
-                        <td class="price" style="font-size: 0.95rem;"><%= HtmlUtil.formatVnd(p.getPrice()) %></td>
-                        <td><strong><%= p.getTotalStock() %></strong></td>
-                        <td>
+                        <td class="col-price price"><%= HtmlUtil.formatVnd(p.getPrice()) %></td>
+                        <td class="col-stock"><strong><%= p.getTotalStock() %></strong></td>
+                        <td class="col-status">
                             <span class="badge <%= p.isStatus() ? "badge-completed" : "badge-cancelled" %>">
                                 <%= p.isStatus() ? "Đang bán" : "Đang ẩn" %>
                             </span>
                         </td>
-                        <td>
-                            <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                        <td class="col-actions">
+                            <div class="admin-row-actions">
                                 <a href="<%= ctx %>/admin/products?editId=<%= p.getId() %>" class="btn btn-outline btn-sm">Sửa / Kho</a>
                                 <form action="<%= ctx %>/admin/products" method="post">
                                     <input type="hidden" name="action" value="toggle">

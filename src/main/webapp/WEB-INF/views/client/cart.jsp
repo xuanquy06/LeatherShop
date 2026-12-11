@@ -51,51 +51,49 @@
     </div>
 <% } else { %>
     <div class="cart-layout">
-        <div class="card table-wrap" style="margin-bottom: 0;">
-            <table>
+        <div class="card table-wrap cart-table-card" style="margin-bottom: 0;">
+            <table class="cart-table">
                 <thead>
                     <tr>
-                        <th>Sản phẩm</th>
-                        <th>Phân loại</th>
-                        <th>Đơn giá</th>
-                        <th>Số lượng</th>
-                        <th>Thành tiền</th>
-                        <th></th>
+                        <th class="col-product">Sản phẩm</th>
+                        <th class="col-unit">Đơn giá</th>
+                        <th class="col-qty">Số lượng</th>
+                        <th class="col-sub">Thành tiền</th>
+                        <th class="col-del"></th>
                     </tr>
                 </thead>
                 <tbody>
                     <% for (CartItem item : cart.values()) { %>
                         <tr>
-                            <td>
-                                <div style="display: flex; align-items: center; gap: 14px;">
-                                    <img src="<%= ctx %>/<%= HtmlUtil.escape(item.getImageUrl()) %>" alt="<%= HtmlUtil.escape(item.getProductName()) %>"
-                                         style="width: 72px; height: 54px; object-fit: cover; border: 1px solid var(--border); flex-shrink: 0;">
-                                    <div>
-                                        <a href="<%= ctx %>/product?id=<%= item.getProductId() %>" style="font-weight: 700; color: var(--brand-navy);">
+                            <td class="col-product">
+                                <div class="cart-product-cell">
+                                    <img src="<%= ctx %>/<%= HtmlUtil.escape(item.getImageUrl()) %>" alt="<%= HtmlUtil.escape(item.getProductName()) %>" class="cart-product-thumb">
+                                    <div class="cart-product-info">
+                                        <a href="<%= ctx %>/product?id=<%= item.getProductId() %>" class="cart-product-name">
                                             <%= HtmlUtil.escape(item.getProductName()) %>
                                         </a>
-                                        <div style="font-size: 0.74rem; color: var(--ink-muted); margin-top: 2px;">Kho còn: <%= item.getMaxStock() %></div>
+                                        <div class="cart-product-meta">
+                                            <span class="spec-chip"><%= HtmlUtil.escape(item.getColor()) %></span>
+                                            <span>Size: <strong><%= HtmlUtil.escape(item.getSize()) %></strong></span>
+                                        </div>
+                                        <div style="font-size: 0.72rem; color: var(--ink-muted); margin-top: 3px;">Kho còn: <%= item.getMaxStock() %></div>
                                     </div>
                                 </div>
                             </td>
-                            <td>
-                                <span class="spec-chip" style="display: inline-block; margin-bottom: 4px;"><%= HtmlUtil.escape(item.getColor()) %></span><br>
-                                <small style="color: var(--ink-muted);">Size: <strong><%= HtmlUtil.escape(item.getSize()) %></strong></small>
-                            </td>
-                            <td><%= HtmlUtil.formatVnd(item.getUnitPrice()) %></td>
-                            <td>
-                                <form action="<%= ctx %>/cart" method="post" style="display: inline-flex; align-items: center; gap: 6px;">
+                            <td class="col-unit"><%= HtmlUtil.formatVnd(item.getUnitPrice()) %></td>
+                            <td class="col-qty">
+                                <form action="<%= ctx %>/cart" method="post" class="cart-qty-form">
                                     <input type="hidden" name="action" value="update">
                                     <input type="hidden" name="variantId" value="<%= item.getVariantId() %>">
-                                    <div class="qty-stepper">
+                                    <div class="qty-stepper cart-qty-stepper">
                                         <button type="button" class="qty-btn" onclick="stepCartQty(this, -1)" aria-label="Giảm">&minus;</button>
-                                        <input type="number" name="quantity" value="<%= item.getQuantity() %>" min="1" max="<%= item.getMaxStock() %>" onchange="this.form.submit()">
+                                        <input type="number" name="quantity" value="<%= item.getQuantity() %>" min="1" max="<%= item.getMaxStock() %>" onchange="submitPartialForm(this.form)">
                                         <button type="button" class="qty-btn" onclick="stepCartQty(this, 1)" aria-label="Tăng">+</button>
                                     </div>
                                 </form>
                             </td>
-                            <td class="price"><%= HtmlUtil.formatVnd(item.getSubtotal()) %></td>
-                            <td>
+                            <td class="col-sub price"><%= HtmlUtil.formatVnd(item.getSubtotal()) %></td>
+                            <td class="col-del">
                                 <form action="<%= ctx %>/cart" method="post">
                                     <input type="hidden" name="action" value="remove">
                                     <input type="hidden" name="variantId" value="<%= item.getVariantId() %>">
@@ -106,35 +104,34 @@
                     <% } %>
                 </tbody>
             </table>
-            <div style="margin-top: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+            <div style="margin-top: 16px; display: flex; justify-content: flex-start; align-items: center;">
                 <form action="<%= ctx %>/cart" method="post" onsubmit="return confirm('Bạn có chắc muốn làm trống toàn bộ giỏ hàng?');">
                     <input type="hidden" name="action" value="clear">
                     <button type="submit" class="btn btn-outline btn-sm">Làm trống giỏ hàng</button>
                 </form>
-                <span style="font-size: 0.8rem; color: var(--ink-muted);">Số lượng tự động cập nhật khi bấm +/-</span>
             </div>
         </div>
 
         <aside class="card summary-sticky">
             <h3 style="font-size: 1rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--brand-navy); margin-bottom: 16px;">Tóm Tắt Đơn Hàng</h3>
 
-            <div style="display: grid; gap: 10px; padding-bottom: 14px; border-bottom: 1px solid var(--border); font-size: 0.92rem;">
-                <div style="display: flex; justify-content: space-between;">
+            <div style="display: grid; gap: 10px; padding-bottom: 14px; border-bottom: 1px solid var(--border); font-size: 0.9rem;">
+                <div style="display: flex; justify-content: space-between; gap: 8px;">
                     <span style="color: var(--ink-muted);">Tạm tính:</span>
-                    <strong><%= HtmlUtil.formatVnd(total) %></strong>
+                    <strong style="white-space: nowrap;"><%= HtmlUtil.formatVnd(total) %></strong>
                 </div>
-                <div style="display: flex; justify-content: space-between;">
-                    <span style="color: var(--ink-muted);">Phí vận chuyển:</span>
-                    <strong style="color: var(--success);">Thanh toán khi giao (COD)</strong>
+                <div style="display: flex; justify-content: space-between; gap: 8px;">
+                    <span style="color: var(--ink-muted);">Thanh toán:</span>
+                    <strong style="color: var(--success); text-align: right;">Khi nhận hàng</strong>
                 </div>
             </div>
-            <div style="display: flex; justify-content: space-between; align-items: center; margin: 16px 0 20px;">
-                <span style="font-weight: 700; text-transform: uppercase; font-size: 0.84rem; letter-spacing: 0.06em;">Tổng cộng:</span>
-                <strong class="price" style="font-size: 1.35rem;"><%= HtmlUtil.formatVnd(total) %></strong>
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 16px 0 20px;">
+                <span style="font-weight: 700; text-transform: uppercase; font-size: 0.82rem; letter-spacing: 0.05em;">Tổng cộng:</span>
+                <strong class="price" style="font-size: 1.25rem; white-space: nowrap;"><%= HtmlUtil.formatVnd(total) %></strong>
             </div>
             <a href="<%= ctx %>/checkout" class="btn btn-primary btn-lg" style="width: 100%;">Tiến hành đặt hàng &rarr;</a>
-            <p style="margin-top: 12px; font-size: 0.8rem; color: var(--ink-muted); text-align: center;">
-                Hỗ trợ mở hộp kiểm tra hàng trước khi thanh toán COD.
+            <p style="margin-top: 12px; font-size: 0.78rem; color: var(--ink-muted); text-align: center;">
+                Hỗ trợ mở hộp kiểm tra hàng trước khi thanh toán.
             </p>
         </aside>
     </div>

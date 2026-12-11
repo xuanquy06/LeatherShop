@@ -97,14 +97,13 @@
 
                 <div id="stockInfo" class="stock-info"></div>
 
-                <div class="detail-actions" style="margin-top: 20px; display: grid; grid-template-columns: 1fr auto; gap: 10px;">
+                <div class="detail-actions" style="margin-top: 20px; display: grid; grid-template-columns: 1fr; gap: 10px;">
                     <button type="submit" id="addBtn" class="btn btn-primary btn-lg" style="width: 100%;">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>
                         </svg>
                         Thêm vào giỏ hàng
                     </button>
-                    <a href="<%= ctx %>/products" class="btn btn-outline btn-lg">Tiếp tục xem</a>
                 </div>
             <% } %>
         </form>
@@ -116,7 +115,7 @@
             </div>
             <div class="assurance-item">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
-                <span>Kiểm tra hàng khi nhận (COD)</span>
+                <span>Kiểm tra hàng khi nhận</span>
             </div>
             <div class="assurance-item">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
@@ -126,15 +125,15 @@
 
         <div class="pdp-meta-panels">
             <details class="pdp-accordion" open>
-                <summary>Chất liệu &amp; Hướng dẫn bảo quản da thật</summary>
+                <summary>Chất liệu &amp; Cách bảo quản</summary>
                 <div class="pdp-accordion-body">
-                    Chế tác từ <strong><%= HtmlUtil.escape(product.getMaterial()) %></strong> tuyển chọn. Hạn chế ngâm nước mưa lâu; lau khô bằng khăn mềm và dưỡng xi sáp không màu định kỳ mỗi 2–3 tháng để bề mặt da luôn mềm và bóng đẹp tự nhiên.
+                    Sản phẩm được làm từ <strong><%= HtmlUtil.escape(product.getMaterial()) %></strong> chọn lọc, giữ vân da tự nhiên và độ bền cao theo thời gian. Tránh để da tiếp xúc nước quá lâu hoặc phơi nắng gắt; nên lau nhẹ bằng khăn mềm khô và thoa kem dưỡng da định kỳ để bề mặt luôn mềm mịn, lên màu đẹp.
                 </div>
             </details>
             <details class="pdp-accordion">
-                <summary>Đặt hàng &amp; Thanh toán COD</summary>
+                <summary>Giao hàng &amp; Thanh toán</summary>
                 <div class="pdp-accordion-body">
-                    Đặt hàng trực tuyến nhanh chóng và thanh toán tiền mặt khi nhận hàng (COD). Quý khách được kiểm tra đúng mẫu mã, bề mặt da trước khi thanh toán và có thể theo dõi trạng thái xử lý trong mục Lịch sử đơn hàng.
+                    Đặt mua nhanh trực tuyến, giao hàng tận nơi trên toàn quốc và thanh toán trực tiếp khi nhận hàng. Bạn được mở hộp kiểm tra đúng mẫu, đúng màu sắc và chất liệu da trước khi thanh toán, đồng thời theo dõi tiến độ xử lý ngay trong mục Lịch sử đơn hàng.
                 </div>
             </details>
         </div>

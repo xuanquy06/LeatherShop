@@ -11,6 +11,7 @@
     }
     boolean fullWidthPage = Boolean.TRUE.equals(request.getAttribute("FULL_WIDTH_PAGE"));
     String reqUri = request.getRequestURI();
+    boolean isCheckoutPage = reqUri.contains("checkout");
     String catParam = request.getParameter("category");
     String currentQuery = request.getParameter("q");
     User currentUser = (User) session.getAttribute("USER");
@@ -33,16 +34,22 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="<%= ctx %>/assets/css/style.css">
+    <link rel="stylesheet" href="<%= ctx %>/assets/css/style.css?v=20261211s">
 </head>
 <body>
 <a href="#mainContent" class="skip-link">Chuyển đến nội dung chính</a>
 
 <div class="top-ribbon">
     <div class="container top-ribbon-inner">
-        <span>&#10022; <strong>MÙA LỄ HỘI GIÁNG SINH</strong> &middot; ĐỒ DA BÒ THẬT NGUYÊN TẤM &middot; THANH TOÁN KHI NHẬN HÀNG (COD)</span>
+        <span class="top-ribbon-text">
+            <svg class="ribbon-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <strong>MÙA LỄ HỘI GIÁNG SINH</strong>
+            <svg class="ribbon-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            ĐỒ DA BÒ THẬT NGUYÊN TẤM
+            <svg class="ribbon-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            THANH TOÁN KHI NHẬN HÀNG
+        </span>
         <div class="top-ribbon-links">
-            <a href="<%= ctx %>/products">Bộ sưu tập</a>
             <a href="<%= ctx %>/orders">Theo dõi đơn hàng</a>
         </div>
     </div>
@@ -52,51 +59,58 @@
     <div class="container header-main">
         <a href="<%= ctx %>/home" class="brand" aria-label="Leather Shop Trang chủ">
             <span class="brand-title">LEATHER SHOP</span>
-            <span class="brand-xmas-dot" aria-hidden="true"></span>
+            <svg class="brand-xmas-tree" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 0.8L12.9 2.5L14.6 3.4L12.9 4.3L12 6L11.1 4.3L9.4 3.4L11.1 2.5Z" fill="#D9A45B"/>
+                <path d="M12 5.2L7.8 10.6H10L6.4 15H9L5 19.4H19L15 15H17.6L14 10.6H16.2Z" fill="#17593C"/>
+                <rect x="10.4" y="19.4" width="3.2" height="3.2" rx="0.5" fill="#8E4B26"/>
+                <circle cx="12" cy="9.2" r="0.95" fill="#F2C46D"/>
+                <circle cx="10.2" cy="13.5" r="1.05" fill="#B91C28"/>
+                <circle cx="14.2" cy="17" r="1.1" fill="#B91C28"/>
+                <circle cx="9.2" cy="17.4" r="0.95" fill="#F2C46D"/>
+            </svg>
         </a>
 
         <nav class="header-nav-center" aria-label="Điều hướng chính">
             <a href="<%= ctx %>/home" class="nav-link <%= reqUri.contains("home") ? "active" : "" %>">Trang chủ</a>
-            <div class="nav-dropdown" id="catMenu">
-                <button type="button"
-                        id="catMenuBtn"
-                        class="nav-link nav-dropdown-trigger <%= reqUri.contains("product") && !reqUri.contains("/admin") ? "active" : "" %>"
-                        onclick="toggleCatMenu(event)"
-                        aria-haspopup="true"
-                        aria-expanded="false"
-                        aria-controls="catMenuDropdown">
-                    <span>Danh mục</span>
-                    <svg class="nav-dropdown-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <polyline points="6 9 12 15 18 9"/>
-                    </svg>
-                </button>
-                <div class="cat-dropdown" id="catMenuDropdown" role="menu">
-                    <a href="<%= ctx %>/products" class="cat-dropdown-item is-all <%= reqUri.contains("product") && !reqUri.contains("/admin") && (catParam == null || catParam.isEmpty()) ? "active" : "" %>" role="menuitem">Tất cả sản phẩm</a>
-                    <a href="<%= ctx %>/products?category=1" class="cat-dropdown-item <%= "1".equals(catParam) ? "active" : "" %>" role="menuitem">Giày da nam</a>
-                    <a href="<%= ctx %>/products?category=2" class="cat-dropdown-item <%= "2".equals(catParam) ? "active" : "" %>" role="menuitem">Cặp da công sở</a>
-                    <a href="<%= ctx %>/products?category=3" class="cat-dropdown-item <%= "3".equals(catParam) ? "active" : "" %>" role="menuitem">Túi đeo chéo nam</a>
-                    <a href="<%= ctx %>/products?category=4" class="cat-dropdown-item <%= "4".equals(catParam) ? "active" : "" %>" role="menuitem">Ví da nam</a>
-                    <a href="<%= ctx %>/products?category=5" class="cat-dropdown-item <%= "5".equals(catParam) ? "active" : "" %>" role="menuitem">Thắt lưng da</a>
-                    <a href="<%= ctx %>/products?category=6" class="cat-dropdown-item <%= "6".equals(catParam) ? "active" : "" %>" role="menuitem">Balo da nam</a>
-                    <a href="<%= ctx %>/products?category=7" class="cat-dropdown-item <%= "7".equals(catParam) ? "active" : "" %>" role="menuitem">Túi du lịch da</a>
-                    <a href="<%= ctx %>/products?category=8" class="cat-dropdown-item <%= "8".equals(catParam) ? "active" : "" %>" role="menuitem">Phụ kiện đồ da</a>
+            <% if (!isCheckoutPage) { %>
+                <div class="nav-dropdown" id="catMenu">
+                    <a href="<%= ctx %>/products"
+                       id="catMenuBtn"
+                       class="nav-link nav-dropdown-trigger <%= reqUri.contains("product") && !reqUri.contains("/admin") ? "active" : "" %>"
+                       aria-haspopup="true"
+                       aria-expanded="false"
+                       aria-controls="catMenuDropdown">
+                        <span>Danh mục</span>
+                        <svg class="nav-dropdown-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"/>
+                        </svg>
+                    </a>
+                    <div class="cat-dropdown" id="catMenuDropdown" role="menu">
+                        <a href="<%= ctx %>/products" class="cat-dropdown-item is-all <%= reqUri.contains("product") && !reqUri.contains("/admin") && (catParam == null || catParam.isEmpty()) ? "active" : "" %>" role="menuitem">Tất cả sản phẩm</a>
+                        <a href="<%= ctx %>/products?category=1" class="cat-dropdown-item <%= "1".equals(catParam) ? "active" : "" %>" role="menuitem">Giày da nam</a>
+                        <a href="<%= ctx %>/products?category=2" class="cat-dropdown-item <%= "2".equals(catParam) ? "active" : "" %>" role="menuitem">Cặp da công sở</a>
+                        <a href="<%= ctx %>/products?category=3" class="cat-dropdown-item <%= "3".equals(catParam) ? "active" : "" %>" role="menuitem">Túi đeo chéo nam</a>
+                        <a href="<%= ctx %>/products?category=4" class="cat-dropdown-item <%= "4".equals(catParam) ? "active" : "" %>" role="menuitem">Ví da nam</a>
+                        <a href="<%= ctx %>/products?category=5" class="cat-dropdown-item <%= "5".equals(catParam) ? "active" : "" %>" role="menuitem">Thắt lưng da</a>
+                        <a href="<%= ctx %>/products?category=6" class="cat-dropdown-item <%= "6".equals(catParam) ? "active" : "" %>" role="menuitem">Balo da nam</a>
+                        <a href="<%= ctx %>/products?category=7" class="cat-dropdown-item <%= "7".equals(catParam) ? "active" : "" %>" role="menuitem">Túi du lịch da</a>
+                        <a href="<%= ctx %>/products?category=8" class="cat-dropdown-item <%= "8".equals(catParam) ? "active" : "" %>" role="menuitem">Phụ kiện đồ da</a>
+                    </div>
                 </div>
-            </div>
-            <a href="<%= ctx %>/products?category=1" class="nav-link <%= "1".equals(catParam) ? "active" : "" %>">Giày da</a>
-            <a href="<%= ctx %>/products?category=2" class="nav-link <%= "2".equals(catParam) ? "active" : "" %>">Cặp &amp; Túi</a>
-            <a href="<%= ctx %>/products?category=4" class="nav-link <%= "4".equals(catParam) ? "active" : "" %>">Ví da</a>
-            <a href="<%= ctx %>/products?category=6" class="nav-link <%= "6".equals(catParam) ? "active" : "" %>">Balo da</a>
+            <% } %>
         </nav>
 
         <div class="header-utilities">
-            <form action="<%= ctx %>/products" method="get" class="header-search" role="search">
-                <input type="text" name="q" value="<%= HtmlUtil.escape(currentQuery) %>" placeholder="Tìm sản phẩm..." aria-label="Tìm kiếm sản phẩm">
-                <button type="submit" aria-label="Tìm kiếm">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
-                    </svg>
-                </button>
-            </form>
+            <% if (!isCheckoutPage) { %>
+                <form action="<%= ctx %>/products" method="get" class="header-search" role="search">
+                    <input type="text" name="q" value="<%= HtmlUtil.escape(currentQuery) %>" placeholder="Tìm sản phẩm..." aria-label="Tìm kiếm sản phẩm">
+                    <button type="submit" aria-label="Tìm kiếm">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                    </button>
+                </form>
+            <% } %>
 
             <% if (currentUser != null) {
                    boolean accountActive = reqUri.contains("/admin") || reqUri.contains("profile") || reqUri.contains("orders"); %>
@@ -129,17 +143,17 @@
                                 <span>Trang quản trị</span>
                             </a>
                         <% } %>
-                        <a href="<%= ctx %>/profile" class="user-dropdown-item <%= reqUri.contains("profile") ? "active" : "" %>" role="menuitem">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
-                            </svg>
-                            <span>Thông tin tài khoản</span>
-                        </a>
                         <a href="<%= ctx %>/orders" class="user-dropdown-item <%= reqUri.contains("orders") && !reqUri.contains("/admin") ? "active" : "" %>" role="menuitem">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
                             </svg>
                             <span>Lịch sử đơn hàng</span>
+                        </a>
+                        <a href="<%= ctx %>/profile" class="user-dropdown-item <%= reqUri.contains("profile") ? "active" : "" %>" role="menuitem">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+                            </svg>
+                            <span>Thông tin tài khoản</span>
                         </a>
                         <div class="user-dropdown-divider" role="separator"></div>
                         <a href="<%= ctx %>/logout" class="user-dropdown-item is-logout" role="menuitem">

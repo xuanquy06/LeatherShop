@@ -13,14 +13,25 @@
     <div class="footer-top-strip">
         <div class="container footer-top-inner">
             <div class="footer-brand-block">
-                <a href="<%= ctx %>/home" class="footer-wordmark">LEATHER SHOP</a>
+                <a href="<%= ctx %>/home" class="footer-wordmark">
+                    <span>LEATHER SHOP</span>
+                    <svg class="brand-xmas-tree" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 0.8L12.9 2.5L14.6 3.4L12.9 4.3L12 6L11.1 4.3L9.4 3.4L11.1 2.5Z" fill="#D9A45B"/>
+                        <path d="M12 5.2L7.8 10.6H10L6.4 15H9L5 19.4H19L15 15H17.6L14 10.6H16.2Z" fill="#17593C"/>
+                        <rect x="10.4" y="19.4" width="3.2" height="3.2" rx="0.5" fill="#8E4B26"/>
+                        <circle cx="12" cy="9.2" r="0.95" fill="#F2C46D"/>
+                        <circle cx="10.2" cy="13.5" r="1.05" fill="#B91C28"/>
+                        <circle cx="14.2" cy="17" r="1.1" fill="#B91C28"/>
+                        <circle cx="9.2" cy="17.4" r="0.95" fill="#F2C46D"/>
+                    </svg>
+                </a>
                 <span class="footer-brand-divider" aria-hidden="true"></span>
-                <span class="footer-tagline">Quà tặng đồ da bò thật mùa Giáng sinh</span>
+                <span class="footer-tagline">Chế tác đồ da bò thật nguyên tấm</span>
             </div>
             <div class="footer-badges">
-                <span class="footer-pill festive">&#10022; Holiday Edition</span>
-                <span class="footer-pill">100% Da Thật</span>
-                <span class="footer-pill">Kiểm Tra Hàng COD</span>
+                <span class="footer-pill">&#10022; 100% Da Bò Thật</span>
+                <span class="footer-pill">&#10022; Bảo Hành 24 Tháng</span>
+                <span class="footer-pill">&#10022; Kiểm Tra Hàng COD</span>
             </div>
         </div>
     </div>
@@ -34,7 +45,7 @@
                     Chuyên chế tác và phân phối đồ da bò thật tuyển chọn dành cho phái mạnh: giày tây Goodyear, cặp công sở Full-Grain, ví khâu tay Veg-Tan và thắt lưng da nguyên miếng.
                 </p>
                 <div class="footer-meta-line"><strong>Cửa hàng:</strong> Đại học Bách Khoa Đà Nẵng</div>
-                <div class="footer-meta-line"><strong>Mở cửa:</strong> 07:00 – 21:00 hằng ngày</div>
+                <div class="footer-meta-line"><strong>Mở cửa:</strong> 07:00 - 21:00 hằng ngày</div>
             </div>
 
             <div>
@@ -81,6 +92,6 @@
         </div>
     </div>
 </footer>
-<script src="<%= ctx %>/assets/js/main.js" defer></script>
+<script src="<%= ctx %>/assets/js/main.js?v=20261211t" defer></script>
 </body>
 </html>
