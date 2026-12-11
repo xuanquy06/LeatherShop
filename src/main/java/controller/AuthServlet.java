@@ -61,6 +61,9 @@ public class AuthServlet extends HttpServlet {
         }
 
         HttpSession session = request.getSession();
+        if (!session.isNew()) {
+            request.changeSessionId();
+        }
         session.setAttribute("USER", user);
 
         if ("checkout".equals(redirect)) {

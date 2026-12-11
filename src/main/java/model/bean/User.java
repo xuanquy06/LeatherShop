@@ -1,12 +1,14 @@
 package model.bean;
 
+import java.io.Serializable;
 import java.sql.Timestamp;
 
-public class User {
+public class User implements Serializable {
+    private static final long serialVersionUID = 1L;
     private int id;
     private String fullName;
     private String email;
-    private String password;
+    private transient String password;
     private String phone;
     private String address;
     private String role;
